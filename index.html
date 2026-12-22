@@ -942,22 +942,19 @@ tr.agover td{background:var(--red-dim)}
       </div>
       
       <button type="button" class="btn-theme" id="btnTheme" title="Alternar entre tema escuro e claro"><span class="ic"></span><span>Tema</span></button>
-      <button class="btn-refresh" id="btnAtualizarBase" title="Buscar dados atualizados na planilha do Google Drive">
+      <button class="btn-refresh" id="btnAtualizarBase" title="Recarregar os dados publicados pela rotina do Azure DevOps">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
         Atualizar Base
       </button>
     </div>
   </div>
 
-  <!-- 
-    CONFIGURAÇÃO — preencha após publicar a planilha "Produto_Fiscal_Brasil_Base_Dados.xlsx" no Google Drive:
-    1. Compartilhe a planilha como "Qualquer pessoa com o link" → Leitor.
-    2. Copie o ID da planilha (trecho da URL entre /d/ e /edit) e cole abaixo em SHEET_ID.
-    3. Mantenha os nomes das abas exatamente: Sprint, Impedimentos, Burndown, Velocity, CycleTime, LeadTime.
-  -->
+  <!-- Os dados vêm de dados.json (mesma pasta), gerado por tools/gerar_dados.py. Veja o README. -->
   <div id="toast" class="toast"><span class="dot"></span><span id="toastMsg"></span></div>
 
   <div class="wrap">
+
+    <div id="erroDados" role="alert" hidden style="margin:16px 0;padding:12px 16px;border:1px solid var(--red);border-radius:10px;color:var(--red);font-size:13px;font-weight:600;"></div>
 
     <div class="view-toggle" id="viewToggle">
       <button type="button" class="active" data-view="sprint">Sprint</button>
@@ -969,8 +966,8 @@ tr.agover td{background:var(--red-dim)}
 
     <div class="pulse-block">
       <div class="pulse-top">
-        <span>Progresso da sprint — <strong id="pulseDiaTexto">dia 3 de 9</strong></span>
-        <span id="pulseTempoTexto">33% do tempo decorrido</span>
+        <span>Progresso da sprint — <strong id="pulseDiaTexto">–</strong></span>
+        <span id="pulseTempoTexto"></span>
       </div>
       <div class="pulse-strip" id="pulseStrip"></div>
     </div>
@@ -979,23 +976,23 @@ tr.agover td{background:var(--red-dim)}
     <div class="kpis kpis-4">
       <div class="kpi alert">
         <div class="kpi-label"><span class="badge"></span>Impedimentos</div>
-        <div class="kpi-value" id="kpiImpedimentos">2</div>
-        <div class="kpi-sub" id="kpiImpedimentosSub">2 abertos há 1 dia</div>
+        <div class="kpi-value" id="kpiImpedimentos">–</div>
+        <div class="kpi-sub" id="kpiImpedimentosSub"></div>
       </div>
       <div class="kpi">
         <div class="kpi-label">A fazer</div>
-        <div class="kpi-value" id="kpiAFazer">42<small>itens</small></div>
-        <div class="kpi-sub" id="kpiAFazerSub">71% do backlog da sprint</div>
+        <div class="kpi-value" id="kpiAFazer">–</div>
+        <div class="kpi-sub" id="kpiAFazerSub"></div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Em andamento</div>
-        <div class="kpi-value" id="kpiEmAndamento">13<small>itens</small></div>
-        <div class="kpi-sub" id="kpiEmAndamentoSub">22% do backlog da sprint</div>
+        <div class="kpi-value" id="kpiEmAndamento">–</div>
+        <div class="kpi-sub" id="kpiEmAndamentoSub"></div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Concluído</div>
-        <div class="kpi-value" id="kpiConcluido">4<small>itens</small></div>
-        <div class="kpi-sub" id="kpiConcluidoSub">7% da sprint entregue</div>
+        <div class="kpi-value" id="kpiConcluido">–</div>
+        <div class="kpi-sub" id="kpiConcluidoSub"></div>
       </div>
     </div>
 
@@ -1013,31 +1010,31 @@ tr.agover td{background:var(--red-dim)}
       <a class="kpi warn" href="https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_queries/query/?tempQueryId=f3e2eb6d-9858-45ab-8321-b8e92efcbc27" target="_blank" rel="noopener" title="Abrir lista de itens no Azure DevOps">
         <svg class="kpi-link-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
         <div class="kpi-label"><span class="badge amber"></span>Impedimentos fora da sprint</div>
-        <div class="kpi-value" id="kpiImpedForaSprint">0</div>
+        <div class="kpi-value" id="kpiImpedForaSprint">–</div>
         <div class="kpi-sub" id="kpiImpedForaSprintSub">Aguardando entrada em sprint</div>
       </a>
       <a class="kpi" href="https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_queries/query/?tempQueryId=4a15079c-fb5b-4287-9553-17c407eda36d" target="_blank" rel="noopener" title="Abrir lista de itens no Azure DevOps">
         <svg class="kpi-link-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
         <div class="kpi-label">Bugs</div>
-        <div class="kpi-value" id="kpiBugs">0<small>itens</small></div>
+        <div class="kpi-value" id="kpiBugs">–</div>
         <div class="kpi-sub" id="kpiBugsSub"></div>
       </a>
       <a class="kpi" href="https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_queries/query/?tempQueryId=f5bb5ddc-6b73-432f-9214-a3f393b2e880" target="_blank" rel="noopener" title="Abrir lista de itens no Azure DevOps">
         <svg class="kpi-link-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
         <div class="kpi-label">Em refinamento</div>
-        <div class="kpi-value" id="kpiRefinamento">0<small>itens</small></div>
+        <div class="kpi-value" id="kpiRefinamento">–</div>
         <div class="kpi-sub" id="kpiRefinamentoSub"></div>
       </a>
       <a class="kpi" href="https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_queries/query/?tempQueryId=ffe6e0c1-833b-48aa-9b53-0b548f267cbb" target="_blank" rel="noopener" title="Abrir lista de itens no Azure DevOps">
         <svg class="kpi-link-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
         <div class="kpi-label">Aguardando homologação</div>
-        <div class="kpi-value" id="kpiHomologacao">0<small>itens</small></div>
+        <div class="kpi-value" id="kpiHomologacao">–</div>
         <div class="kpi-sub" id="kpiHomologacaoSub"></div>
       </a>
       <a class="kpi" href="https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_queries/query/?tempQueryId=ad61b1d0-4998-4596-8b8a-eb275264c467" target="_blank" rel="noopener" title="Abrir lista de itens no Azure DevOps">
         <svg class="kpi-link-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
         <div class="kpi-label">Aguardando deploy PRD</div>
-        <div class="kpi-value" id="kpiDeployPRD">0<small>itens</small></div>
+        <div class="kpi-value" id="kpiDeployPRD">–</div>
         <div class="kpi-sub" id="kpiDeployPRDSub"></div>
       </a>
     </div>
@@ -1050,7 +1047,7 @@ tr.agover td{background:var(--red-dim)}
             <div class="card-title">Sprint Burndown</div>
             <div class="card-desc">Esforço restante (horas) — ideal vs. real</div>
           </div>
-          <div class="card-metric"><div class="v" id="burndownDelta" style="color:var(--amber)">+57,7 hs</div><div class="l">ACIMA DO IDEAL</div></div>
+          <div class="card-metric"><div class="v" id="burndownDelta">–</div><div class="l">ACIMA DO IDEAL</div></div>
         </div>
         <div class="legend">
           <span><i style="background:var(--text-faint)"></i>Ideal</span>
@@ -1077,7 +1074,7 @@ tr.agover td{background:var(--red-dim)}
           <div class="card-title">Velocity</div>
           <div class="card-desc">Últimas 5 iterações · Planejado vs. Concluído por sprint</div>
         </div>
-        <div class="card-metric"><div class="v" id="velocityMedia">206</div><div class="l">VELOCITY MÉDIA</div></div>
+        <div class="card-metric"><div class="v" id="velocityMedia">–</div><div class="l">VELOCITY MÉDIA</div></div>
       </div>
       <div class="legend">
         <span><i style="background:var(--plan)"></i>Planejado</span>
@@ -1096,7 +1093,7 @@ tr.agover td{background:var(--red-dim)}
             <div class="card-title">Cycle Time</div>
             <div class="card-desc">Tempo médio "em andamento" até concluído</div>
           </div>
-          <div class="card-metric"><div class="v"><span id="cycleTimeMedia">3.2</span><small style="font-size:12px;font-weight:500;color:var(--text-faint)">d</small></div><div class="l">MÉDIA ATUAL</div></div>
+          <div class="card-metric"><div class="v"><span id="cycleTimeMedia">–</span><small style="font-size:12px;font-weight:500;color:var(--text-faint)">d</small></div><div class="l">MÉDIA ATUAL</div></div>
         </div>
         <div class="chart-box"><canvas id="cycleTimeChart"></canvas></div>
       </div>
@@ -1107,7 +1104,7 @@ tr.agover td{background:var(--red-dim)}
             <div class="card-title">Lead Time</div>
             <div class="card-desc">Tempo médio da criação até a entrega</div>
           </div>
-          <div class="card-metric"><div class="v"><span id="leadTimeMedia">6.8</span><small style="font-size:12px;font-weight:500;color:var(--text-faint)">d</small></div><div class="l">MÉDIA ATUAL</div></div>
+          <div class="card-metric"><div class="v"><span id="leadTimeMedia">–</span><small style="font-size:12px;font-weight:500;color:var(--text-faint)">d</small></div><div class="l">MÉDIA ATUAL</div></div>
         </div>
         <div class="chart-box"><canvas id="leadTimeChart"></canvas></div>
       </div>
@@ -1122,7 +1119,7 @@ tr.agover td{background:var(--red-dim)}
         <span style="font-size:13px; color:var(--text-muted);">Indicadores de nível de produto, atualizados em cadência própria (mensal), independente da sprint ativa.</span>
         <div style="display:flex; align-items:center; gap:10px;">
           <span id="produtoAtualizadoEm" style="font-size:12.5px; color:var(--text-faint); font-weight:600;">Atualizado em —</span>
-          <button class="btn-refresh" id="btnAtualizarProduto" style="padding:7px 12px; font-size:12px;" title="Buscar indicadores de produto atualizados na planilha">
+          <button class="btn-refresh" id="btnAtualizarProduto" style="padding:7px 12px; font-size:12px;" title="Recarregar os indicadores de produto">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
             Atualizar indicadores
           </button>
@@ -1132,9 +1129,9 @@ tr.agover td{background:var(--red-dim)}
       <div class="kpis" id="produtoKpis" style="grid-template-columns:repeat(3,1fr);">
         <div class="kpi">
           <div class="kpi-label">Percentual de Completude de Features</div>
-          <div class="kpi-value" id="produtoKpiPlaceholder">68<small>%</small></div>
+          <div class="kpi-value" id="produtoKpiPlaceholder">–</div>
           <div class="kpi-sub">Meta: 100%</div>
-          <div class="kpi-bar"><div style="width:68%"></div></div>
+          <div class="kpi-bar"><div style="width:0%"></div></div>
         </div>
       </div>
 
@@ -1158,7 +1155,7 @@ tr.agover td{background:var(--red-dim)}
               <tr><th>ID</th><th>Título</th><th>Status</th><th>Progresso</th></tr>
             </thead>
             <tbody id="featuresTableBody">
-              <tr><td class="ft-id">—</td><td class="ft-title">Clique em "Atualizar Indicadores" para carregar as features</td><td><span class="ft-status ft-status-backlog">—</span></td><td class="ft-progress"><div class="ft-bar-track"><div class="ft-bar-fill" style="width:0%"></div></div><span class="ft-pct">0%</span></td></tr>
+              <tr><td class="ft-id">—</td><td class="ft-title">Carregando…</td><td><span class="ft-status ft-status-backlog">—</span></td><td class="ft-progress"><div class="ft-bar-track"><div class="ft-bar-fill" style="width:0%"></div></div><span class="ft-pct">0%</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -1168,8 +1165,8 @@ tr.agover td{background:var(--red-dim)}
     <div id="viewAnalises" style="display:none"></div>
 
     <footer>
-      <span>Fonte: planilha do time no Google Sheets</span>
-      <span id="footerUpdated">Atualizado em 19 Ago 2026, 09:15</span>
+      <span>Fonte: Azure DevOps</span>
+      <span id="footerUpdated">Carregando dados…</span>
     </footer>
 
   </div>
@@ -1184,7 +1181,6 @@ function renderPulseStrip(totalDays, today){
     pulseStrip.appendChild(d);
   }
 }
-renderPulseStrip(9, 3);
 
 Chart.defaults.font.family = "'Inter', sans-serif";
 Chart.defaults.font.size = 12;
@@ -1215,13 +1211,13 @@ function makeChart(canvasId, config){
 charts.burndown = makeChart('burndownChart', {
   type:'line',
   data:{
-    labels:['D1','D2','D3','D4','D5','D6','D7','D8','D9'],
+    labels:[],
     datasets:[
-      { label:'Ideal', data:[191,167.2,143.3,119.4,95.6,71.7,47.8,23.9,0],
+      { label:'Ideal', data:[],
         borderColor:'#64769b', borderDash:[4,4], borderWidth:2, pointRadius:0, tension:0 },
-      { label:'Real', data:[215,201,201,null,null,null,null,null,null],
+      { label:'Real', data:[],
         borderColor:'#1d4ed8', backgroundColor:'rgba(29,78,216,0.08)',
-        borderWidth:2.5, pointRadius:0, tension:0.25, fill:true }
+        borderWidth:2.5, pointRadius:2.5, spanGaps:true, tension:0.25, fill:true }
     ]
   },
   options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } },
@@ -1231,8 +1227,8 @@ charts.burndown = makeChart('burndownChart', {
 charts.impediments = makeChart('impedimentsChart', {
   type:'bar',
   data:{
-    labels:['Reforma Tributária\nApuração Assistida','ECF\nDesenvolvimento do Registro Y600'],
-    datasets:[{ data:[1,1], backgroundColor:['#b45309','#b45309'], borderRadius:5, maxBarThickness:32 }]
+    labels:[],
+    datasets:[{ data:[], backgroundColor:['#b45309','#b45309'], borderRadius:5, maxBarThickness:32 }]
   },
   options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } },
     scales: commonScales({ x:{ suggestedMax:5, title:{ display:true, text:'Dias bloqueado', color:'#64769b', font:{size:10,weight:600} } } }) }
@@ -1241,15 +1237,15 @@ charts.impediments = makeChart('impedimentsChart', {
 charts.velocity = makeChart('velocityChart', {
   type:'bar',
   data:{
-    labels:['VFC.26.6.2','VFC.26.7.1','VFC.26.7.2','VFC.26.8.1','VFC.26.8.2'],
+    labels:[],
     datasets:[
-      { label:'Planejado', data:[385,345,275,265,240], backgroundColor:'#aab6cc',
+      { label:'Planejado', data:[], backgroundColor:'#aab6cc',
         stack:'planejado', borderRadius:4, maxBarThickness:26 },
-      { label:'Concluído', data:[0,0,0,205,0], backgroundColor:'#166534',
+      { label:'Concluído', data:[], backgroundColor:'#166534',
         stack:'realizado', borderRadius:0, maxBarThickness:26 },
-      { label:'Concluído com atraso', data:[150,270,280,115,0], backgroundColor:'#15803d',
+      { label:'Concluído com atraso', data:[], backgroundColor:'#15803d',
         stack:'realizado', borderRadius:4, maxBarThickness:26 },
-      { label:'Incompleto', data:[0,0,0,0,75], backgroundColor:'#1d4ed8',
+      { label:'Incompleto', data:[], backgroundColor:'#1d4ed8',
         stack:'realizado', borderRadius:4, maxBarThickness:26 }
     ]
   },
@@ -1265,8 +1261,8 @@ charts.velocity = makeChart('velocityChart', {
 charts.cycleTime = makeChart('cycleTimeChart', {
   type:'line',
   data:{
-    labels:['S17','S18','S19','S20','S21','S22','S23','S24*'],
-    datasets:[{ data:[4.6,4.1,4.4,3.8,3.5,3.9,3.4,3.2], borderColor:'#1d4ed8',
+    labels:[],
+    datasets:[{ data:[], borderColor:'#1d4ed8',
       backgroundColor:'rgba(29,78,216,0.08)', borderWidth:2.5, pointRadius:3,
       pointBackgroundColor:'#1d4ed8', tension:0.35, fill:true }]
   },
@@ -1277,8 +1273,8 @@ charts.cycleTime = makeChart('cycleTimeChart', {
 charts.leadTime = makeChart('leadTimeChart', {
   type:'line',
   data:{
-    labels:['S17','S18','S19','S20','S21','S22','S23','S24*'],
-    datasets:[{ data:[9.2,8.5,8.8,7.6,7.2,7.5,6.9,6.8], borderColor:'#64769b',
+    labels:[],
+    datasets:[{ data:[], borderColor:'#64769b',
       backgroundColor:'rgba(100,118,155,0.10)', borderWidth:2.5, pointRadius:3,
       pointBackgroundColor:'#64769b', tension:0.35, fill:true }]
   },
@@ -1287,73 +1283,76 @@ charts.leadTime = makeChart('leadTimeChart', {
 });
 
 /* =========================================================
-   ATUALIZAR BASE — busca dados da planilha no Google Drive
-   =========================================================
-   Configuração necessária (uma única vez):
-   1. Publique/compartilhe a planilha "Produto_Fiscal_Brasil_Base_Dados.xlsx"
-      no Google Drive como "Qualquer pessoa com o link" → Leitor.
-   2. Copie o ID da planilha (trecho da URL entre /d/ e /edit) e cole abaixo.
-   3. Mantenha os nomes das abas: Sprint, Impedimentos, Burndown, Velocity, CycleTime, LeadTime.
+   DADOS — lê dados.json, publicado pela rotina do Azure DevOps
    ========================================================= */
-const SHEET_ID = '1xG-JECq-yAGTaLFHh4AZz29MLalL7SNQ-xnbC3rHirg';
+const DADOS_URL = 'dados.json';
+let dadosAtuais = null, leituraEmCurso = null;
 
-function parseGvizCell(cell){
-  if(!cell) return '';
-  if(cell.f !== undefined && cell.f !== null) return cell.f;   // valor formatado (ex.: "71,2%")
-  return (cell.v === null || cell.v === undefined) ? '' : cell.v;
-}
-
-// Converte a resposta da Google Visualization API em linhas [ [col1,col2,...], ... ],
-// no mesmo formato que o restante do código já espera (1ª linha = cabeçalho).
-function gvizTableToRows(table){
-  const header = table.cols.map(c => c.label || c.id || '');
-  const rows = table.rows.map(r => (r.c || []).map(parseGvizCell));
-  return [header, ...rows];
-}
-
-// Busca uma aba via JSONP (tag <script>) em vez de fetch(): esse método NÃO é bloqueado
-// por CORS e funciona tanto abrindo o arquivo localmente (file://) quanto hospedado num servidor.
-function fetchSheetTab(sheetId, sheetName){
-  return new Promise((resolve, reject) => {
-    const cbName = 'gvizCB_' + Math.random().toString(36).slice(2);
-    let settled = false;
-
-    const timeoutId = setTimeout(() => {
-      if(settled) return;
-      settled = true;
-      cleanup();
-      reject(new Error(`Tempo esgotado ao buscar a aba "${sheetName}". Verifique sua conexão e o compartilhamento da planilha.`));
-    }, 12000);
-
-    function cleanup(){
-      clearTimeout(timeoutId);
-      delete window[cbName];
-      if(script.parentNode) script.parentNode.removeChild(script);
+// Busca o JSON sem usar cache. Leituras simultâneas compartilham a mesma requisição.
+function carregarDados(){
+  if(leituraEmCurso) return leituraEmCurso;
+  leituraEmCurso = (async () => {
+    let resp;
+    try{
+      resp = await fetch(DADOS_URL + '?_ts=' + Date.now(), { cache:'no-store', signal: AbortSignal.timeout(15000) });
+    }catch(e){
+      throw new Error(location.protocol === 'file:'
+        ? 'o navegador não lê dados.json com a página aberta direto do disco. Acesse pelo GitHub Pages ou por um servidor local.'
+        : 'sem resposta do servidor. Verifique sua conexão e tente de novo.');
     }
+    if(!resp.ok) throw new Error('dados.json não pôde ser lido (HTTP ' + resp.status + ').');
+    let json;
+    try{ json = await resp.json(); }catch(e){ throw new Error('dados.json está corrompido. Execute a rotina novamente.'); }
+    if(!json || !json.abas || !json.atualizado_em) throw new Error('dados.json está em um formato inesperado. Execute a rotina novamente.');
+    dadosAtuais = json;
+    return json;
+  })();
+  leituraEmCurso.then(() => mostrarErroDados(null), mostrarErroDados).finally(() => { leituraEmCurso = null; });
+  return leituraEmCurso;
+}
 
-    window[cbName] = function(response){
-      if(settled) return;
-      settled = true;
-      cleanup();
-      if(!response || response.status === 'error'){
-        const detail = response && response.errors && response.errors[0] && response.errors[0].detailed_message;
-        reject(new Error(detail || `Aba "${sheetName}" não encontrada. Confira o nome exato da aba na planilha.`));
-        return;
-      }
-      resolve(gvizTableToRows(response.table));
-    };
+function mostrarErroDados(err){
+  const el = document.getElementById('erroDados');
+  el.hidden = !err;
+  if(!err) return;
+  el.textContent = 'Não foi possível carregar os dados: ' + err.message +
+    (dadosAtuais ? ' Os números na tela são de ' + dataAtualizacao() + '.' : '');
+  if(!dadosAtuais) document.getElementById('footerUpdated').textContent = 'Dados não carregados';
+}
 
-    const script = document.createElement('script');
-    // _ts força o navegador a ignorar qualquer versão em cache e buscar os dados mais recentes
-    script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?sheet=${encodeURIComponent(sheetName)}&tqx=responseHandler:${cbName}&_ts=${Date.now()}`;
-    script.onerror = () => {
-      if(settled) return;
-      settled = true;
-      cleanup();
-      reject(new Error(`Não foi possível carregar a aba "${sheetName}". Verifique se a planilha está compartilhada como "Qualquer pessoa com o link".`));
-    };
-    document.head.appendChild(script);
-  });
+function dataAtualizacao(){
+  return dadosAtuais ? new Date(dadosAtuais.atualizado_em).toLocaleString('pt-BR',
+    { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }) : '';
+}
+
+// Dias úteis decorridos até hoje, para o "dia X de Y" avançar mesmo entre execuções da rotina.
+function diaDaSprint(sprint, config){
+  const campo = (linhas, nome) => (linhas.find(l => l[0] === nome) || [])[1];
+  const ini = parseSheetDate(campo(sprint, 'Data Início')), fim = parseSheetDate(campo(sprint, 'Data Fim'));
+  if(!ini || !fim) return null;
+  const feriados = String(campo(config, 'Feriados') || '').match(/\d{4}-\d{2}-\d{2}/g) || [];
+  const hoje = new Date();
+  let n = 0;
+  for(const d = new Date(ini); d <= fim && d <= hoje; d.setDate(d.getDate() + 1)){
+    const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    if(d.getDay() % 6 !== 0 && !feriados.includes(iso)) n++;
+  }
+  return n;
+}
+
+// Devolve uma "aba" como linhas [[cabeçalho], [linha], ...]. bruto: mantém os números como números;
+// sem ele tudo vira texto em pt-BR, que é o que os cartões e gráficos esperam.
+async function lerAba(nome, bruto){
+  const abas = (await carregarDados()).abas;
+  if(!Array.isArray(abas[nome])) throw new Error('a seção "' + nome + '" não existe em dados.json.');
+  let linhas = abas[nome];
+  if(nome === 'Sprint'){
+    const dia = diaDaSprint(linhas, abas.Config || []);
+    if(dia != null) linhas = linhas.map(l => l[0] === 'Dia Atual' ? [l[0], dia] : l);
+  }
+  if(nome === 'Velocity') linhas = [linhas[0], ...linhas.slice(1).slice(-5)];
+  if(bruto) return linhas;
+  return linhas.map(l => l.map(c => typeof c === 'number' ? String(c).replace('.', ',') : (c == null ? '' : c)));
 }
 
 function toNumber(v){
@@ -1401,23 +1400,19 @@ function formatSprintRange(startRaw, endRaw){
   return `${sD} ${sM}–${eD} ${eM} ${eY}`;
 }
 
-async function atualizarBase(){
+async function atualizarBase(silencioso){
   const btn = document.getElementById('btnAtualizarBase');
-  if(!SHEET_ID || SHEET_ID === 'COLE_AQUI_O_ID_DA_PLANILHA'){
-    showToast('Configure o SHEET_ID no início do script antes de usar este botão.', 'error');
-    return;
-  }
   btn.disabled = true; btn.classList.add('spinning');
   try{
     const [sprintRows, impedRows, burnRows, velRows, ctRows, ltRows, outrosRows, itensRows] = await Promise.all([
-      fetchSheetTab(SHEET_ID, 'Sprint'),
-      fetchSheetTab(SHEET_ID, 'Impedimentos'),
-      fetchSheetTab(SHEET_ID, 'Burndown'),
-      fetchSheetTab(SHEET_ID, 'Velocity'),
-      fetchSheetTab(SHEET_ID, 'CycleTime'),
-      fetchSheetTab(SHEET_ID, 'LeadTime'),
-      fetchSheetTab(SHEET_ID, 'Outros Indicadores'),
-      fetchSheetTab(SHEET_ID, 'Itens').catch(function(){ return null; }),
+      lerAba('Sprint'),
+      lerAba('Impedimentos'),
+      lerAba('Burndown'),
+      lerAba('Velocity'),
+      lerAba('CycleTime'),
+      lerAba('LeadTime'),
+      lerAba('Outros Indicadores'),
+      lerAba('Itens'),
     ]);
 
     // ---------- Sprint (KPIs) ----------
@@ -1426,7 +1421,7 @@ async function atualizarBase(){
 
     // ---------- Nome da sprint, período e link do Azure DevOps ----------
     // Busca tolerante a acento/maiúscula/espaço: evita falhar silenciosamente se a célula
-    // "Campo" da planilha tiver qualquer diferença sutil de digitação.
+    // "Campo" tiver qualquer diferença sutil de digitação.
     function normKey(s){
       return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
     }
@@ -1441,7 +1436,7 @@ async function atualizarBase(){
     const nomeSprint = getSprintField("Nome da Sprint", "Nome Sprint", "Sprint");
     const linkAzure = getSprintField("Link Azure DevOps", "Link", "Azure DevOps");
     if(!nomeSprint){
-      console.warn('Campo "Nome da Sprint" não encontrado na aba Sprint. Chaves disponíveis:', Object.keys(sprintMap));
+      console.warn('Campo "Nome da Sprint" não encontrado na seção Sprint. Chaves disponíveis:', Object.keys(sprintMap));
     }
     if(nomeSprint){
       const rangeTxt = formatSprintRange(getSprintField("Data Início", "Data Inicio"), getSprintField("Data Fim"));
@@ -1599,15 +1594,14 @@ async function atualizarBase(){
       document.getElementById('leadTimeMedia').textContent = ltItems[ltItems.length-1][1];
     }
 
-    document.getElementById('footerUpdated').textContent =
-      'Atualizado em ' + new Date().toLocaleString('pt-BR', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+    document.getElementById('footerUpdated').textContent = 'Atualizado em ' + dataAtualizacao();
 
-    showToast('Base atualizada com sucesso a partir da planilha.', 'success');
+    if(silencioso !== true) showToast('Dados recarregados. Última atualização: ' + dataAtualizacao() + '.', 'success');
 
   }catch(err){
     console.error('Falha ao atualizar base:', err);
     (function(){var o=document.querySelector('#sprintSelect option[data-dynamic]');if(o&&/Carregando/.test(o.textContent))o.textContent='Sprint não carregada';})();
-    showToast('Erro ao buscar a planilha: ' + err.message, 'error');
+    mostrarErroDados(err);
   }finally{
     btn.disabled = false; btn.classList.remove('spinning'); document.body.classList.remove('is-loading');
   }
@@ -1787,39 +1781,31 @@ function renderFeaturesTable(rows){
   applyFeaturesFilter();
 }
 
-// Confere se a aba retornada realmente tem o cabeçalho esperado. Isso existe porque o
-// endpoint gviz do Google NÃO retorna erro quando o nome da aba não existe na planilha —
-// ele devolve silenciosamente a PRIMEIRA aba da planilha (normalmente "Instrucoes"), o que
-// fazia o painel exibir texto de instruções no lugar dos indicadores/features sem avisar.
+// Confere se a seção tem o cabeçalho esperado.
 function validarCabecalhoAba(rows, chavesEsperadas, nomeAba){
   const header = (rows && rows[0] ? rows[0] : []).map(function(h){ return normKeyProduto(String(h || '')); });
   const ok = chavesEsperadas.some(function(k){ return header.indexOf(k) >= 0; });
   if(!ok){
-    throw new Error('Aba "' + nomeAba + '" não encontrada na planilha (ou com cabeçalho diferente do esperado). ' +
-      'Crie essa aba na planilha do Google Sheets com esse nome exato — veja o modelo em Produto_Fiscal_Brasil_Base_Dados.xlsx.');
+    throw new Error('a seção "' + nomeAba + '" de dados.json está com cabeçalho diferente do esperado.');
   }
 }
 
-async function atualizarIndicadoresProduto(){
+async function atualizarIndicadoresProduto(silencioso){
   const btn = document.getElementById('btnAtualizarProduto');
-  if(!SHEET_ID || SHEET_ID === 'COLE_AQUI_O_ID_DA_PLANILHA'){
-    showToast('Configure o SHEET_ID no início do script antes de usar este botão.', 'error');
-    return;
-  }
   if(btn){ btn.disabled = true; btn.classList.add('spinning'); }
   try{
     const [indRows, featRows] = await Promise.all([
-      fetchSheetTab(SHEET_ID, 'Indicadores de Produto'),
-      fetchSheetTab(SHEET_ID, 'Features'),
+      lerAba('Indicadores de Produto'),
+      lerAba('Features'),
     ]);
     validarCabecalhoAba(indRows, ['indicador'], 'Indicadores de Produto');
     validarCabecalhoAba(featRows, ['id', 'titulo'], 'Features');
     renderProdutoIndicadores(indRows);
     renderFeaturesTable(featRows);
-    showToast('Indicadores de produto atualizados com sucesso.', 'success');
+    if(silencioso !== true) showToast('Indicadores de produto recarregados.', 'success');
   }catch(err){
     console.error('Falha ao atualizar indicadores de produto:', err);
-    showToast('Erro ao buscar indicadores de produto: ' + err.message, 'error');
+    mostrarErroDados(err);
   }finally{
     if(btn){ btn.disabled = false; btn.classList.remove('spinning'); document.body.classList.remove('is-loading'); }
   }
@@ -1831,9 +1817,15 @@ if(btnAtualizarProdutoEl){ btnAtualizarProdutoEl.addEventListener('click', atual
 const featuresStatusFilterEl = document.getElementById('featuresStatusFilter');
 if(featuresStatusFilterEl){ featuresStatusFilterEl.addEventListener('change', applyFeaturesFilter); }
 
+// Carrega tudo ao abrir a página, depois que todos os scripts abaixo estiverem prontos.
+document.addEventListener('DOMContentLoaded', function(){
+  document.body.classList.add('is-loading');
+  atualizarBase(true);
+  atualizarIndicadoresProduto(true);
+});
+
 </script>
 <!--AFI-START--><script>
-window.SHEET_ID_GETTER=function(){return SHEET_ID;};
 document.querySelectorAll('#viewToggle button').forEach(function(btn){btn.addEventListener('click',function(){var v=document.getElementById('viewAnalises');if(v)v.style.display=(btn.dataset.view==='analises')?'':'none';});});
 /* Agile Flow Insights · núcleo de cálculo (sem DOM). Testável em Node. */
 (function (root) {
@@ -2780,7 +2772,7 @@ C.summary = (kind, ctx) => {
 };
 C.summaryToText = (s, titleMap) => {
   const names = { daily: 'Daily', planning: 'Planejamento de Sprint', semanal: 'Acompanhamento semanal', review: 'Sprint Review', retro: 'Retrospectiva', comite: 'Comitê de gestão' };
-  const lines = [`# ${(titleMap || names)[s.kind] || s.kind} · ${s.sprint}`, `Data de referência: ${C.br(s.ref)}. Gerado por regras a partir da planilha; revise antes de compartilhar.`, ''];
+  const lines = [`# ${(titleMap || names)[s.kind] || s.kind} · ${s.sprint}`, `Data de referência: ${C.br(s.ref)}. Gerado por regras a partir do Azure DevOps; revise antes de compartilhar.`, ''];
   s.sections.forEach(sec => { lines.push('## ' + sec.title); sec.lines.forEach(l => lines.push(`- **${C.TYPES[l.t]}:** ${l.text}${l.refs.some(r => r.type === 'wi') ? ' (itens: ' + l.refs.filter(r => r.type === 'wi').map(r => '#' + r.v).join(', ') + ')' : ''}`)); lines.push(''); });
   return lines.join('\n');
 };
@@ -2794,7 +2786,7 @@ C.answer = (q, ctx) => {
     case 2: { const o = open.filter(a => ['R1', 'R2', 'R8'].includes(a.rule)); const r = o.map(a => L('F', `[${a.severity}] ${a.evidence[0]}`, wi(a))); f.chains.slice(0, 2).forEach(c => r.push(L('F', `Cadeia pendente: ${c.join(' → ')}.`, c.map(id => ({ type: 'wi', v: id, label: id }))))); return r.length ? r : [L('F', 'Nenhuma dependência pendente relevante foi encontrada com os dados atuais.')]; }
     case 3: { const rows = ctx.items.filter(i => i.sprint === f.sprint && ctx.leaf(i.id) && i.est > 0 && i.done != null).map(i => ({ i, d: (i.done + (i.rem || 0)) - i.est })).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 5); return rows.length ? rows.map(x => L('F', `${x.i.id} – ${x.i.title}: estimado ${C.fmtH(x.i.est)} h, realizado ${C.fmtH(x.i.done)} h, restante ${x.i.rem == null ? 'n/i' : C.fmtH(x.i.rem) + ' h'} → projeção ${x.d >= 0 ? '+' : ''}${C.fmtH(x.d)} h.`, [{ type: 'wi', v: x.i.id, label: x.i.id }])) : [L('F', 'Sem tarefas com estimativa e apontamento para comparar.')]; }
     case 4: return f.flow.slice(-5).map(s => L('F', `${s.sprint}: Throughput ${s.throughput}; Lead Time mediana ${s.lead.median == null ? '–' : s.lead.median.toFixed(1)} d; Cycle Time mediana ${s.cycle.median == null ? '–' : s.cycle.median.toFixed(1)} d (n=${s.cycle.n}${s.cycle.n < ctx.cfg.minSample ? ', amostra pequena' : ''}).`));
-    case 5: { const out = [L('I', 'Os dados da planilha não permitem afirmar a causa das variações. Abaixo, fatos observados no mesmo período, que podem ser explorados com o time.')]; const a9 = f.risk.alerts.find(x => x.rule === 'R9'); if (a9) out.push(L('F', a9.evidence[0], wi(a9))); const r5 = f.risk.alerts.filter(x => x.rule === 'R5').slice(0, 3); r5.forEach(a => out.push(L('F', a.evidence[0], wi(a)))); if (f.prev && f.cur) out.push(L('F', `Throughput ${f.prev.sprint}: ${f.prev.throughput}; ${f.cur.sprint}: ${f.cur.throughput}.`)); out.push(L('H', 'Hipóteses a validar com o time (não confirmadas): mudança de escopo, itens maiores ou espera por dependências.')); return out; }
+    case 5: { const out = [L('I', 'Os dados disponíveis não permitem afirmar a causa das variações. Abaixo, fatos observados no mesmo período, que podem ser explorados com o time.')]; const a9 = f.risk.alerts.find(x => x.rule === 'R9'); if (a9) out.push(L('F', a9.evidence[0], wi(a9))); const r5 = f.risk.alerts.filter(x => x.rule === 'R5').slice(0, 3); r5.forEach(a => out.push(L('F', a.evidence[0], wi(a)))); if (f.prev && f.cur) out.push(L('F', `Throughput ${f.prev.sprint}: ${f.prev.throughput}; ${f.cur.sprint}: ${f.cur.throughput}.`)); out.push(L('H', 'Hipóteses a validar com o time (não confirmadas): mudança de escopo, itens maiores ou espera por dependências.')); return out; }
     case 6: { const out = []; const seen = new Set(); open.forEach(a => { if (out.length < 5 && !seen.has(a.action)) { seen.add(a.action); out.push(L('R', a.action, wi(a))); } }); return out.length ? out : [L('F', 'Sem alertas abertos que gerem ações.')]; }
     default: { const out = open.filter(a => ['Crítico', 'Alto'].includes(a.severity)).slice(0, 5).map(a => L('R', `Levar à gestão: ${a.evidence[0]}`, wi(a))); f.incons.filter(i => i.type === 'ciclo').forEach(i => out.push(L('F', i.text))); return out.length ? out : [L('F', 'Nenhum ponto crítico ou alto aberto para escalonar.')]; }
   }
@@ -2820,7 +2812,7 @@ C.csvEscape = v => { let s = v == null ? '' : String(v); if (/^[=+\-@]/.test(s))
 C.toCsv = rows => rows.map(r => r.map(C.csvEscape).join(';')).join('\r\n');
 })(typeof window !== 'undefined' ? window : globalThis);
 
-/* Dados ilustrativos no MESMO formato das abas da planilha (usados até a leitura da base real) */
+/* Dados ilustrativos no MESMO formato de dados.json (usados até a leitura da base real) */
 (function (root) {
 'use strict';
 const AFI = root.AFI = root.AFI || {};
@@ -2939,33 +2931,12 @@ const f0 = n => n == null || !Number.isFinite(n) ? '–' : Math.round(n).toStrin
 const sh = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
 const sprintShort = s => { const m = String(s || '').match(/(\d+\.\d+)$/); return m ? m[1] : sh(s, 8); };
 const TABS = [['dep', 'Dependências'], ['esf', 'Esforço'], ['risco', 'Riscos'], ['fluxo', 'Fluxo'], ['aging', 'Aging WIP'], ['acordo', 'Acordo da sprint'], ['carry', 'Carry-over'], ['resumo', 'Resumo executivo'], ['dados', 'Regras e dados']];
-const TABNAMES = ['Itens', 'Dependencias', 'Snapshots', 'Config', 'Capacidade', 'Alertas_Status', 'Sprint', 'CarryOver'];
+const TABNAMES = ['Itens', 'Dependencias', 'Snapshots', 'Config', 'Capacidade', 'Alertas_Status', 'Sprint'];
 const S = { tab: 'dep', sprint: null, ctx: null, rows: null, mode: 'demo', loadedAt: null, loadInfo: [], err: '', mounted: false, loading: false,
   dep: { q: '', spr: '', own: '', st: '', typ: '', team: '', pend: false, depth: 'direta', sel: null, zoom: 1 },
   esf: { st: '', own: '', group: false, sort: 'id', dir: 1 }, risk: { sev: '', status: '', rule: '' }, fluxo: { business: false, a: '', b: '' }, sum: { kind: 'daily', q: 0 } };
 
 /* ---------- dados ---------- */
-function jsonp(sheetId, name) {
-  return new Promise((resolve, reject) => {
-    const cb = 'afiCB_' + Math.random().toString(36).slice(2);
-    let done = false;
-    const script = document.createElement('script');
-    const timer = setTimeout(() => { if (done) return; done = true; clean(); reject(new Error('tempo esgotado')); }, 12000);
-    function clean() { clearTimeout(timer); delete window[cb]; if (script.parentNode) script.parentNode.removeChild(script); }
-    window[cb] = resp => {
-      if (done) return; done = true; clean();
-      if (!resp || resp.status === 'error') { reject(new Error((resp && resp.errors && resp.errors[0] && resp.errors[0].detailed_message) || 'aba não encontrada')); return; }
-      const t = resp.table;
-      // valores brutos (v): números e datas sem formatação regional; texto como veio
-      const header = t.cols.map(c => c.label || c.id || '');
-      const rows = t.rows.map(r => (r.c || []).map(c => (c == null ? '' : (c.v === null || c.v === undefined ? '' : c.v))));
-      resolve([header].concat(rows));
-    };
-    script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?sheet=${encodeURIComponent(name)}&tqx=responseHandler:${cb}&_ts=${Date.now()}`;
-    script.onerror = () => { if (done) return; done = true; clean(); reject(new Error('não foi possível carregar')); };
-    document.head.appendChild(script);
-  });
-}
 function deriveBaseUrl() {
   const a = document.getElementById('sprintDevOpsLink');
   const m = a && a.href.match(/^(https:\/\/dev\.azure\.com\/[^/]+\/[^/]+)\//);
@@ -2990,22 +2961,20 @@ function ingest(rows, mode) {
 }
 async function load(silent) {
   if (S.loading) return;
-  const id = root.SHEET_ID_GETTER ? root.SHEET_ID_GETTER() : null;
-  if (!id || id === 'COLE_AQUI_O_ID_DA_PLANILHA') { if (!silent) toast('Configure o SHEET_ID no início do script antes de usar este botão.', 'error'); return; }
   S.loading = true; render();
   const res = {}; const info = [];
-  await Promise.all(TABNAMES.map(n => jsonp(id, n).then(r => { res[n] = r; info.push({ tab: n, ok: true, rows: Math.max(0, r.length - 1) }); }).catch(e => { info.push({ tab: n, ok: false, why: e.message }); })));
+  await Promise.all(TABNAMES.map(n => lerAba(n, true).then(r => { res[n] = r; info.push({ tab: n, ok: true, rows: Math.max(0, r.length - 1) }); }).catch(e => { info.push({ tab: n, ok: false, why: e.message }); })));
   S.loading = false; S.loadInfo = TABNAMES.map(n => info.find(i => i.tab === n));
   const itens = res.Itens && C.parseItems(res.Itens);
   if (!itens || !itens.length) {
     const it = S.loadInfo.find(i => i && i.tab === 'Itens');
-    S.err = 'Não consegui ler dados da aba "Itens" da planilha ' + id.slice(0, 5) + '…' + id.slice(-4) + (it && !it.ok ? ' (' + it.why + ')' : ' (aba vazia)') + '. Confira se é uma Planilha Google (não um .xlsx), se tem a aba Itens e se está compartilhada por link.';
-    if (!silent) toast('Aba "Itens" não encontrada ou vazia. Mantendo os dados ilustrativos.', 'error');
+    S.err = 'Não consegui ler os itens de dados.json' + (it && !it.ok ? ': ' + it.why : ' (lista vazia).');
+    if (!silent) toast('Itens não encontrados. Mantendo os dados anteriores.', 'error');
     render(); return;
   }
-  S.err = ''; S.mode = 'real'; S.rows = res; S.loadedAt = new Date();
+  S.err = ''; S.mode = 'real'; S.rows = res; S.loadedAt = new Date(dadosAtuais.atualizado_em);
   ingest(res, 'real'); render();
-  if (!silent) toast('Análises atualizadas a partir da planilha.', 'success');
+  if (!silent) toast('Análises recarregadas.', 'success');
 }
 function toast(m, t) { if (typeof root.showToast === 'function') root.showToast(m, t); }
 
@@ -3100,8 +3069,8 @@ function render() {
   $('#afiRefresh').onclick = () => load(false);
   const real = S.mode === 'real';
   $('#afiBanner').innerHTML = real
-    ? `<div class="afi-banner real"><span><b>Dados da planilha</b> · lidos em ${C.br(S.loadedAt)} ${String(S.loadedAt.getHours()).padStart(2, '0')}:${String(S.loadedAt.getMinutes()).padStart(2, '0')} · data de referência dos cálculos: ${C.br(ctx.ref)}${S.loadInfo.some(i => i && !i.ok) ? ' · abas ausentes: ' + S.loadInfo.filter(i => i && !i.ok).map(i => i.tab).join(', ') : ''}</span></div>`
-    : `<div class="afi-banner demo"><span><b>Dados ilustrativos.</b> Estas análises usam um exemplo de demonstração (referência ${C.br(ctx.ref)}), não os dados do time. Preencha as abas novas da planilha e clique em "Atualizar Análises".${S.err ? ' <b>' + esc(S.err) + '</b>' : ''}</span></div>`;
+    ? `<div class="afi-banner real"><span><b>Dados do Azure DevOps</b> · atualizados em ${C.br(S.loadedAt)} ${String(S.loadedAt.getHours()).padStart(2, '0')}:${String(S.loadedAt.getMinutes()).padStart(2, '0')} · data de referência dos cálculos: ${C.br(ctx.ref)}${S.loadInfo.some(i => i && !i.ok) ? ' · seções ausentes: ' + S.loadInfo.filter(i => i && !i.ok).map(i => i.tab).join(', ') : ''}</span></div>`
+    : `<div class="afi-banner demo"><span><b>Dados ilustrativos.</b> Estas análises usam um exemplo de demonstração (referência ${C.br(ctx.ref)}), não os dados do time. Clique em "Atualizar Análises" para tentar de novo.${S.err ? ' <b>' + esc(S.err) + '</b>' : ''}</span></div>`;
   const body = $('#afiBody');
   ({ dep: vDep, esf: vEsf, risco: vRisco, fluxo: vFluxo, aging: vAging, acordo: vAcordo, carry: vCarry, resumo: vResumo, dados: vDados }[S.tab])(body);
 }
@@ -3279,7 +3248,7 @@ function vRisco(body) {
   const count = s => all.filter(a => a.severity === s && a.status !== 'tratado' && a.status !== 'descartado').length;
   const icon = { Crítico: '⛔', Alto: '▲', Médio: '◆', Baixo: '●', Informativo: 'ℹ' };
   body.innerHTML = `<div class="afi-kpis">${C.SEVERITIES.map(s => `<div class="kpi" style="cursor:pointer" data-sev="${s}"><div class="kpi-label"><span class="afi-sev ${s}">${icon[s]} ${s}</span></div><div class="kpi-value">${count(s)}</div><div class="kpi-sub">abertos ou em análise</div></div>`).join('')}</div>
-  <div class="afi-banner"><span>Cada alerta mostra a <b>evidência observada</b>, quando há, a <b>hipótese</b> (nunca tratada como fato) e a <b>ação sugerida</b>. Verificação em ${C.br(ctx.ref)} · ${esc(spName())}. O status vem da aba <b>Alertas_Status</b>; para mudar, edite a planilha (use "Copiar linha de status") e atualize.</span></div>
+  <div class="afi-banner"><span>Cada alerta mostra a <b>evidência observada</b>, quando há, a <b>hipótese</b> (nunca tratada como fato) e a <b>ação sugerida</b>. Verificação em ${C.br(ctx.ref)} · ${esc(spName())}. O status vem da aba <b>Alertas_Status</b>; para mudar, use "Copiar linha de status" e informe-a à rotina do Claude na próxima execução.</span></div>
   <div class="afi-tools afi-card-gap"><label class="afi-sel">Severidade <select id="rs"><option value="">Todas</option>${C.SEVERITIES.map(s => `<option ${s === F.sev ? 'selected' : ''}>${s}</option>`).join('')}</select></label><label class="afi-sel">Status <select id="rt"><option value="">Todos</option>${['aberto', 'em análise', 'tratado', 'descartado'].map(s => `<option ${s === F.status ? 'selected' : ''}>${s}</option>`).join('')}</select></label><label class="afi-sel">Regra <select id="rr"><option value="">Todas</option>${C.RULES.map(r => `<option value="${r.id}" ${r.id === F.rule ? 'selected' : ''}>${r.id} · ${esc(sh(r.name, 40))}</option>`).join('')}</select></label><div style="flex:1"></div><button class="afi-btn sm afi-noprint" id="rcsv">Exportar CSV</button></div>
   ${shown.length ? shown.map(a => `<div class="afi-alert s-${a.severity} ${['tratado', 'descartado'].includes(a.status) ? 'closed' : ''}"><div class="row"><span class="afi-sev ${a.severity}">${icon[a.severity]} ${a.severity}</span><h4>${a.rule} · ${esc(a.ruleName)}</h4><span style="flex:1"></span><span class="afi-st ${a.status === 'tratado' ? 'tratado' : a.status === 'em análise' ? 'analise' : ''}">${esc(a.status)}</span></div>
     <div class="afi-lines"><p><span class="afi-lbl">Evidência observada</span>${a.evidence.map(esc).join('<br>')}</p>${a.hypothesis ? `<p class="h"><span class="afi-lbl">Hipótese</span>${esc(a.hypothesis)}</p>` : ''}<p><span class="afi-lbl">Impacto potencial</span>${esc(a.impact)}</p><p><span class="afi-lbl">Ação recomendada</span>${esc(a.action)}</p>${a.statusNote ? `<p><span class="afi-lbl">Observação</span>${esc(a.statusNote)}</p>` : ''}</div>
@@ -3287,7 +3256,7 @@ function vRisco(body) {
   <details class="afi-d"><summary>Regras utilizadas e parâmetros atuais</summary><div class="card" style="margin-top:8px"><div class="afi-scroll"><table class="afi-t"><thead><tr><th>Regra</th><th>Quando gera alerta</th><th>Parâmetros</th><th>Severidade</th></tr></thead><tbody>${ruleDocs(ctx).map(r => `<tr><td><b>${r.id}</b> ${esc(r.name)}</td><td>${esc(r.when)}</td><td>${esc(r.param)}</td><td><span class="afi-sev ${ctx.cfg.severity[r.id]}">${ctx.cfg.severity[r.id]}</span></td></tr>`).join('')}</tbody></table></div>${R.notEvaluated.length ? `<p class="afi-note" style="margin-top:10px"><b>Regras não avaliadas por falta de dados:</b><br>${R.notEvaluated.map(n => esc(n.rule + ': ' + n.why)).join('<br>')}</p>` : ''}<p class="afi-note">Parâmetros e severidades são configuráveis na aba <b>Config</b> da planilha.</p></div></details>`;
   $('#rs').onchange = e => { F.sev = e.target.value; vRisco(body); }; $('#rt').onchange = e => { F.status = e.target.value; vRisco(body); }; $('#rr').onchange = e => { F.rule = e.target.value; vRisco(body); };
   $$('[data-sev]', body).forEach(k => k.onclick = () => { F.sev = F.sev === k.dataset.sev ? '' : k.dataset.sev; vRisco(body); });
-  $$('[data-copy]', body).forEach(b => b.onclick = () => copy(b.dataset.copy + '\taberto\t\t\t' + C.iso(ctx.ref)).then(() => toast('Linha copiada. Cole na aba Alertas_Status e ajuste o status.', 'success')));
+  $$('[data-copy]', body).forEach(b => b.onclick = () => copy(b.dataset.copy + '\taberto\t\t\t' + C.iso(ctx.ref)).then(() => toast('Linha copiada. Ajuste o status e informe à rotina do Claude na próxima execução.', 'success')));
   $('#rcsv').onclick = () => download('alertas.csv', C.toCsv([['Chave', 'Regra', 'Severidade', 'Status', 'Evidência', 'Hipótese', 'Impacto', 'Ação recomendada', 'Itens', 'Verificado em']].concat(shown.map(a => [a.key, a.rule + ' ' + a.ruleName, a.severity, a.status, a.evidence.join(' | '), a.hypothesis, a.impact, a.action, a.items.join(' '), C.iso(a.checkedAt)]))), 'text/csv');
 }
 function ruleDocs(ctx) {
@@ -3352,11 +3321,11 @@ function vResumo(body) {
   const sp = S.sprint === 'ALL' ? null : S.sprint; const saved = ctx.current; if (sp) ctx.current = sp;
   const sm = C.summary(F.kind, ctx), txt = C.summaryToText(sm), ans = F.q ? C.answer(F.q, ctx) : null;
   ctx.current = saved;
-  body.innerHTML = `<div class="afi-banner"><span><b>Resumo gerado por regras</b> a partir dos dados da planilha, sem modelo de IA embutido nem chamada externa. Cada afirmação é marcada como <b>fato observado</b>, <b>interpretação</b>, <b>hipótese</b> ou <b>recomendação</b> e aponta para os itens que a sustentam (clique para abrir o registro). Nada é alterado no Azure DevOps. Para uma redação por IA, copie o prompt pronto e cole no Claude.</span></div>
+  body.innerHTML = `<div class="afi-banner"><span><b>Resumo gerado por regras</b> a partir dos dados do Azure DevOps, sem modelo de IA embutido nem chamada externa. Cada afirmação é marcada como <b>fato observado</b>, <b>interpretação</b>, <b>hipótese</b> ou <b>recomendação</b> e aponta para os itens que a sustentam (clique para abrir o registro). Nada é alterado no Azure DevOps. Para uma redação por IA, copie o prompt pronto e cole no Claude.</span></div>
   <div class="afi-tools afi-card-gap"><label class="afi-sel">Tipo de resumo <select id="sk">${KINDS.map(k => `<option value="${k[0]}" ${k[0] === F.kind ? 'selected' : ''}>${k[1]}</option>`).join('')}</select></label><span class="afi-note">Sprint: ${esc(sm.sprint || '–')} · referência ${C.br(ctx.ref)}</span><div style="flex:1"></div><button class="afi-btn sm" id="scp">Copiar texto</button><button class="afi-btn sm" id="stm">Copiar para Teams</button><button class="afi-btn sm" id="smd">Baixar .md</button><button class="afi-btn sm" id="spr">Imprimir / PDF</button><button class="afi-btn sm pri" id="sai">Copiar prompt para o Claude</button></div>
   <div class="card afi-card-gap"><div class="card-title">${esc(KINDS.find(k => k[0] === F.kind)[1])}</div><div class="afi-lines">${sm.sections.map(sec => `<h4 style="font:600 13px var(--font-head);margin:14px 0 4px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.03em">${esc(sec.title)}</h4>${sec.lines.map(lineHtml).join('')}`).join('')}</div></div>
   <div class="card afi-card-gap"><div class="card-title">Perguntas rápidas</div><div class="card-desc">Respostas calculadas a partir dos dados atuais, sem inventar causas</div><div class="afi-q" style="margin-top:10px">${C.QUESTIONS.map((q, i) => `<button type="button" class="afi-btn ${F.q === i + 1 ? 'pri' : ''}" data-q="${i + 1}">${esc(q)}</button>`).join('')}</div>${ans ? `<div class="afi-ans afi-lines">${ans.map(lineHtml).join('')}</div>` : '<p class="afi-note">Escolha uma pergunta.</p>'}</div>
-  <div class="card"><div class="card-title">Texto editável</div><div class="card-desc">Ajuste antes de compartilhar. Alterações aqui não voltam para a planilha.</div><textarea class="afi-text" id="stxt" style="margin-top:8px">${esc(txt)}</textarea></div>`;
+  <div class="card"><div class="card-title">Texto editável</div><div class="card-desc">Ajuste antes de compartilhar. Alterações aqui não são salvas.</div><textarea class="afi-text" id="stxt" style="margin-top:8px">${esc(txt)}</textarea></div>`;
   $('#sk').onchange = e => { F.kind = e.target.value; vResumo(body); };
   $$('[data-q]', body).forEach(b => b.onclick = () => { F.q = F.q === +b.dataset.q ? 0 : +b.dataset.q; vResumo(body); });
   $$('[data-go]', body).forEach(b => b.onclick = () => { const m = { esforco: 'esf', riscos: 'risco', dependencias: 'dep', fluxo: 'fluxo', rules: 'dados', sprint: 'esf', acordo: 'acordo', carry: 'carry', aging: 'aging' }; S.tab = m[b.dataset.go] || 'dados'; render(); });
@@ -3371,11 +3340,11 @@ function vResumo(body) {
 function vDados(body) {
   const ctx = S.ctx;
   const info = S.mode === 'real' ? S.loadInfo : TABNAMES.map(t => ({ tab: t, ok: true, rows: S.rows ? 0 : (AFI.demoRows()[t] ? AFI.demoRows()[t].length - 1 : 0), demo: true }));
-  const need = { Itens: 'Obrigatória. Base de todos os módulos (exportação de uma query do Azure DevOps).', Dependencias: 'Módulo 1 e regras R1, R2, R8.', Snapshots: 'Evolução de esforço, burndown/burnup e R10.', Config: 'Opcional. Limites, estados, feriados e severidades.', CarryOver: 'Opcional. Motivo de carry-over por item (ID, Motivo).', Capacidade: 'Opcional. Dedicação e ausências para a regra R4.', Alertas_Status: 'Opcional. Status dos alertas.', Sprint: 'Já usada pelo painel. Fornece nome e datas da sprint.' };
-  body.innerHTML = `<div class="card afi-card-gap"><div class="card-title">Abas da planilha usadas por este módulo</div><div class="card-desc">${S.mode === 'real' ? 'Resultado da última leitura' : 'Exemplo ilustrativo carregado'}</div><table class="afi-t" style="margin-top:8px"><thead><tr><th>Aba</th><th>Para que serve</th><th>Situação</th></tr></thead><tbody>${info.map(i => `<tr><td><b>${i.tab}</b></td><td>${esc(need[i.tab])}</td><td>${i.demo ? '<span class="afi-flag">exemplo ilustrativo</span>' : i.ok ? `<span class="afi-flag" style="background:var(--green-dim);color:var(--green)">${i.rows} linha(s)</span>` : `<span class="afi-flag bad">não encontrada${i.why ? ' (' + esc(i.why) + ')' : ''}</span>`}</td></tr>`).join('')}</tbody></table></div>
+  const need = { Itens: 'Obrigatória. Base de todos os módulos (exportação de uma query do Azure DevOps).', Dependencias: 'Módulo 1 e regras R1, R2, R8.', Snapshots: 'Evolução de esforço, burndown/burnup e R10.', Config: 'Opcional. Limites, estados, feriados e severidades.', Capacidade: 'Opcional. Dedicação e ausências para a regra R4.', Alertas_Status: 'Opcional. Status dos alertas.', Sprint: 'Já usada pelo painel. Fornece nome e datas da sprint.' };
+  body.innerHTML = `<div class="card afi-card-gap"><div class="card-title">Seções de dados.json usadas por este módulo</div><div class="card-desc">${S.mode === 'real' ? 'Resultado da última leitura' : 'Exemplo ilustrativo carregado'}</div><table class="afi-t" style="margin-top:8px"><thead><tr><th>Aba</th><th>Para que serve</th><th>Situação</th></tr></thead><tbody>${info.map(i => `<tr><td><b>${i.tab}</b></td><td>${esc(need[i.tab])}</td><td>${i.demo ? '<span class="afi-flag">exemplo ilustrativo</span>' : i.ok ? `<span class="afi-flag" style="background:var(--green-dim);color:var(--green)">${i.rows} linha(s)</span>` : `<span class="afi-flag bad">não encontrada${i.why ? ' (' + esc(i.why) + ')' : ''}</span>`}</td></tr>`).join('')}</tbody></table></div>
   <div class="afi-grid afi-g2"><div class="card"><div class="card-title">Colunas esperadas</div><div class="afi-lines" style="font-size:12.5px"><p><b>Itens:</b> ID · Título · Tipo · Estado · Responsável · Equipe · Sprint · ID Pai · Estimativa Original (h) · Trabalho Concluído (h) · Trabalho Restante (h) · Atividade · Data Criação · Data Início · Data Conclusão · Data Entrada na Sprint · Última Atualização · Link</p><p><b>Dependencias:</b> ID A · Relação (Predecessor ou Sucessor de A em relação a B) · ID B</p><p><b>Snapshots:</b> Data · Sprint · Estimado (h) · Concluído (h) · Restante (h) · Itens no Escopo · Itens Concluídos</p><p><b>Config:</b> Parâmetro · Valor</p><p><b>Capacidade:</b> Pessoa · Dedicação (%) · Dias de Ausência</p><p><b>Alertas_Status:</b> Chave · Status · Observação · Responsável · Data</p></div></div>
-  <div class="card"><div class="card-title">Colunas e abas opcionais (v5)</div><div class="afi-lines" style="font-size:12.5px"><p><b>Itens:</b> <i>Acordo da Sprint</i> (Custom.AcordodaSprint) · <i>Data Mudança de Estado</i> (idade na coluna) · <i>Sprints Anteriores</i> (lista separada por ; ou contagem) · <i>Prioridade</i> (StackRank; menor = mais prioritário) · <i>Motivo do Carry-over</i> (preenchido por você; a rotina preserva por ID).</p><p><b>Config:</b> <i>Limite WIP por pessoa</i> · <i>Limite WIP por coluna</i> · <i>Limite WIP coluna: &lt;estado&gt;</i> · <i>Etapa do acordo: &lt;estado&gt;</i> = categoria.</p><p><b>CarryOver (alternativa opcional):</b> ID · Motivo.</p></div></div>
-  <div class="card"><div class="card-title">O que foi lido</div><div class="afi-lines" style="font-size:12.5px"><p>${ctx.items.length} item(ns) · ${ctx.edges.length} relação(ões) · ${ctx.snapshots.length} snapshot(s) · ${Object.keys(ctx.capacity).length} pessoa(s) em Capacidade · ${Object.keys(ctx.alertStatus).length} status de alerta.</p><p>Sprint atual: <b>${esc(ctx.current || '–')}</b> · período ${C.br(ctx.start)} a ${C.br(ctx.end)} · referência dos cálculos <b>${C.br(ctx.ref)}</b>.</p><p>Estados concluídos: ${esc(ctx.cfg.done.join(', '))}<br>Em andamento: ${esc(ctx.cfg.doing.join(', '))}<br>Não iniciados: ${esc(ctx.cfg.todo.join(', '))}</p><p class="afi-note">Os dados são lidos da planilha sem alterá-la. O histórico só existe se você registrar snapshots: nada é reconstruído a partir do estado atual.</p></div></div></div>`;
+  <div class="card"><div class="card-title">Colunas e abas opcionais (v5)</div><div class="afi-lines" style="font-size:12.5px"><p><b>Itens:</b> <i>Acordo da Sprint</i> (Custom.AcordodaSprint) · <i>Data Mudança de Estado</i> (idade na coluna) · <i>Sprints Anteriores</i> (lista separada por ; ou contagem) · <i>Prioridade</i> (StackRank; menor = mais prioritário) · <i>Motivo do Carry-over</i> (preenchido por você; a rotina preserva por ID).</p><p><b>Config:</b> <i>Limite WIP por pessoa</i> · <i>Limite WIP por coluna</i> · <i>Limite WIP coluna: &lt;estado&gt;</i> · <i>Etapa do acordo: &lt;estado&gt;</i> = categoria.</p></div></div>
+  <div class="card"><div class="card-title">O que foi lido</div><div class="afi-lines" style="font-size:12.5px"><p>${ctx.items.length} item(ns) · ${ctx.edges.length} relação(ões) · ${ctx.snapshots.length} snapshot(s) · ${Object.keys(ctx.capacity).length} pessoa(s) em Capacidade · ${Object.keys(ctx.alertStatus).length} status de alerta.</p><p>Sprint atual: <b>${esc(ctx.current || '–')}</b> · período ${C.br(ctx.start)} a ${C.br(ctx.end)} · referência dos cálculos <b>${C.br(ctx.ref)}</b>.</p><p>Estados concluídos: ${esc(ctx.cfg.done.join(', '))}<br>Em andamento: ${esc(ctx.cfg.doing.join(', '))}<br>Não iniciados: ${esc(ctx.cfg.todo.join(', '))}</p><p class="afi-note">A rotina registra um snapshot por dia útil da sprint: nada é reconstruído a partir do estado atual.</p></div></div></div>`;
 }
 
 /* ================= v5 · Aging WIP · Acordo da Sprint · Carry-over ================= */
@@ -3424,8 +3393,8 @@ const ownerTd = (it, on) => on ? `<td>${esc(C.nameOf(it.owner) || '–')}</td>` 
 const fxBanner = (feature, label, has) => S.fx.demo ? '' : (S.fx[feature]
   ? `<div class="afi-banner demo"><span><b>Exemplo ilustrativo ligado.</b> ${esc(label)} abaixo foram gerados para demonstrar a tela e <b>não são dados do time</b>.</span><button type="button" class="afi-btn sm" data-fx="${feature}">Desligar exemplo</button></div>` : '');
 function bindFx(body, feature, fn) { $$('[data-fx]', body).forEach(b => b.onclick = () => { applyFx(feature, !S.fx[feature]); fn(body); }); }
-function emptyFx(title, text, feature) { return `<div class="card"><div class="card-title">${title}</div><div class="afi-empty" style="text-align:left;padding:14px 4px">${text}</div><div class="afi-tools"><button type="button" class="afi-btn" data-fx="${feature}">Ver exemplo ilustrativo</button><span class="afi-note">O exemplo é marcado como ilustrativo e não altera a planilha.</span></div></div>`; }
-const copyTsv = (name, header, rows) => copy([header].concat(rows).map(r => r.join('\t')).join('\n')).then(() => toast(name + ' copiado. Cole na aba correspondente da planilha.', 'success'));
+function emptyFx(title, text, feature) { return `<div class="card"><div class="card-title">${title}</div><div class="afi-empty" style="text-align:left;padding:14px 4px">${text}</div><div class="afi-tools"><button type="button" class="afi-btn" data-fx="${feature}">Ver exemplo ilustrativo</button><span class="afi-note">O exemplo é marcado como ilustrativo e não altera os dados.</span></div></div>`; }
+const copyTsv = (name, header, rows) => copy([header].concat(rows).map(r => r.join('\t')).join('\n')).then(() => toast(name + ' copiado. Informe à rotina do Claude na próxima execução.', 'success'));
 
 /* ---------- gráfico de dispersão (aging) ---------- */
 function scatter(o) {
@@ -3510,7 +3479,7 @@ function vCarry(body) {
   <div class="card"><div class="card-title">Projeção de carry-over (regra R10)</div><div class="card-desc">Ritmo observado nos snapshots × ritmo necessário para zerar o restante</div>${proj ? `<div class="afi-lines"><p><span class="afi-lbl">Evidência observada</span>${esc(proj.evidence[0])}</p><p class="h"><span class="afi-lbl">Hipótese</span>${esc(proj.hypothesis)}</p></div>` : `<div class="afi-empty" style="text-align:left">${r10ne ? 'Regra R10 não avaliada: ' + esc(r10ne.why) : 'A regra R10 não indica ritmo abaixo do necessário com os dados atuais.'}</div>`}<p class="afi-note" style="margin-top:6px">${c.has ? `Hoje, ${c.list.length} item(ns) já atravessam esta sprint.` : ''} Extrapolação linear a partir de snapshots; não é previsão.</p></div></div>
   <div class="card"><div class="card-title">Itens que atravessam sprints</div><div class="card-desc">Não concluídos e já planejados antes · motivo lido da coluna Motivo do Carry-over da aba Itens; pode ser ajustado nesta página (em memória)</div>
     <div class="afi-tools" style="margin:6px 0"><label class="afi-chk"><input type="checkbox" id="cro" ${F.owner ? 'checked' : ''}> Mostrar responsável</label><div style="flex:1"></div><button class="afi-btn sm" id="ccopy">Copiar motivos (ID + Motivo)</button><button class="afi-btn sm" id="ccsv">Baixar CSV</button></div>
-    <div class="afi-banner" style="margin-bottom:8px"><span><b>Persistência:</b> o motivo guardado é o da coluna <b>Motivo do Carry-over</b> da aba <b>Itens</b> (a rotina preserva por ID). O que for escolhido aqui fica <b>somente em memória</b> e se perde ao recarregar; use “Copiar motivos” e cole na coluna da planilha. A aba <b>CarryOver</b> (ID, Motivo) continua aceita como alternativa.</span></div>
+    <div class="afi-banner" style="margin-bottom:8px"><span><b>Persistência:</b> o motivo guardado é o da coluna <b>Motivo do Carry-over</b> da aba <b>Itens</b> (a rotina preserva por ID). O que for escolhido aqui fica <b>somente em memória</b> e se perde ao recarregar; use “Copiar motivos” e informe-os à rotina do Claude na próxima execução.</span></div>
     ${c.has ? (c.list.length ? `<div class="afi-scroll"><table class="afi-t"><thead><tr><th>ID</th><th>Título</th><th>Estado</th><th class="n">Sprints</th><th>Situação</th><th>Motivo</th>${ownerTh(F.owner)}</tr></thead><tbody>${c.list.map(x => `<tr class="${x.n >= 2 ? 'agover' : ''}"><td>${chip(x.item.id)}</td><td>${esc(sh(x.item.title, 60))}</td><td>${esc(x.item.state)}</td><td class="n" title="${esc(x.names ? x.names.join(', ') : '')}">${x.n}</td><td>${x.n >= 2 ? sevChip('2+ sprints', 'Alto') : '<span class="afi-note">1 sprint</span>'}${x.names ? `<div class="afi-note">${esc(x.names.map(sprintShort).join(', '))}</div>` : ''}</td><td><select class="cr-sel" data-id="${esc(x.item.id)}">${rsOpts(x.reason)}</select></td>${ownerTd(x.item, F.owner)}</tr>`).join('')}</tbody></table></div>` : '<div class="afi-empty">Nenhum item aberto veio de sprint anterior.</div>') : '<div class="afi-empty" style="text-align:left">A coluna Sprints Anteriores não existe na aba Itens: a lista por item não pode ser montada. A tendência acima usa os snapshots.</div><div class="afi-tools"><button type="button" class="afi-btn" data-fx="carry">Ver exemplo ilustrativo da lista</button></div>'}</div>`;
   bindFx(body, 'carry', vCarry);
   $('#cro').onchange = e => { F.owner = e.target.checked; vCarry(body); };
@@ -3582,7 +3551,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   window.renderEsforcoSprint = function (rows, ctx) {
     ctx = ctx || {};
     if (!$('efBox')) return;
-    if (!rows || rows.length < 2) return msg('Não foi possível ler a aba <b>Itens</b>. Confira se ela existe na planilha.');
+    if (!rows || rows.length < 2) return msg('Não foi possível ler os itens da sprint. Execute a rotina novamente.');
     var hn = rows[0].map(norm);
     if (hn.indexOf('id') < 0 && rows[1]) { var h2 = rows[1].map(norm); if (h2.indexOf('id') >= 0) { hn = h2; rows = rows.slice(1); } }
     var cT = col(hn, ['Tipo']), cE = col(hn, ['Estimativa Original (h)', 'Estimativa Original']), cD = col(hn, ['Trabalho Concluído (h)', 'Trabalho Concluido']),
@@ -3682,17 +3651,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 </script>
-<script>(function(){var done=false,tries=0;
-function sel(){return document.querySelector('#sprintSelect option[data-dynamic]');}
-function pending(){var o=sel();return !!(o&&/Carregando/.test(o.textContent));}
-function ready(){var t=document.querySelector('.topbar');return !!(t&&t.offsetParent!==null);}
-function go(){var a=document.getElementById('btnAtualizarBase');if(!a||a.disabled)return false;done=true;document.body.classList.add('is-loading');a.click();var p=document.getElementById('btnAtualizarProduto');if(p)setTimeout(function(){p.click();},500);return true;}
-function tick(){if(window.DASH_AUTOLOAD===false)return;tries++;
- if(!done&&ready()){go();}
- else if(done&&pending()&&tries%20===0){var a=document.getElementById('btnAtualizarBase');if(a&&!a.disabled)a.click();}
- if(tries===60&&pending()){var o=sel();if(o)o.textContent='Sprint não carregada · clique em Atualizar Base';}
- if(tries>=120||(done&&!pending()&&tries>6))clearInterval(iv);}
-var iv=setInterval(tick,500);})();</script>
 <script id="h2c">/*!
  * html2canvas 1.4.1 <https://html2canvas.hertzen.com>
  * Copyright (c) 2022 Niklas von Hertzen <https://hertzen.com>
@@ -3805,7 +3763,7 @@ var iv=setInterval(tick,500);})();</script>
         cx.strokeStyle = bd; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(PAD, y + 0.5); cx.lineTo(W - PAD, y + 0.5); cx.stroke();
         cx.fillStyle = fa; cx.font = '400 13px Inter, Segoe UI, Arial, sans-serif';
         cx.fillText(info.team + (info.sprint ? ', ' + info.sprint : ''), PAD, y + 26);
-        cx.textAlign = 'right'; cx.fillText('Fonte: planilha do time. Exportado em ' + info.stamp, W - PAD, y + 26); cx.textAlign = 'left';
+        cx.textAlign = 'right'; cx.fillText('Fonte: Azure DevOps. Exportado em ' + info.stamp, W - PAD, y + 26); cx.textAlign = 'left';
         return y + 26 + PAD;
       }
       var probe = document.createElement('canvas'); probe.width = W; probe.height = 4000;
