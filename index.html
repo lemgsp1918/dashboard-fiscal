@@ -944,7 +944,7 @@ tr.agover td{background:var(--red-dim)}
       <button type="button" class="btn-theme" id="btnTheme" title="Alternar entre tema escuro e claro"><span class="ic"></span><span>Tema</span></button>
       <button class="btn-refresh" id="btnAtualizarBase" title="Recarregar os dados publicados pela rotina do Azure DevOps">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-        Atualizar Base
+        Recarregar dados
       </button>
     </div>
   </div>
@@ -1193,7 +1193,7 @@ const commonScales = (extra={}) => ({
   y:{ grid: commonGrid, border:{ display:false }, ...extra.y }
 });
 
-// Guarda as instâncias de cada gráfico para permitir atualização posterior (botão Atualizar Base)
+// Guarda as instâncias de cada gráfico para permitir atualização posterior (botão Recarregar dados)
 const charts = {};
 
 // Isola falhas por gráfico: um erro em um card não impede os demais de renderizar.
