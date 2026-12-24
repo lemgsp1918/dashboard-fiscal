@@ -13,6 +13,7 @@ entrada.json (caminhos relativos à pasta do próprio entrada.json):
   "ids": [ids na ordem da query da sprint],
   "itens": ["lote1.txt", ...],           saída bruta de wit_work_item get_batch (com ou sem cabeçalho)
   "impedimentos": [ids],                 itens da sprint com Custom.Impedimento = True
+  "folgas_time": ["AAAA-MM-DD"],         days off do time na sprint; sem o campo, valem os da última leitura (opcional)
   "impedidos_desde": {"id": "AAAA-MM-DD"},                                     (opcional)
   "indicadores": {"Bugs": 0, ...},       contagens das Shared Queries; omita a que falhar
   "features": ["features.txt"],          saída bruta de get_batch das features já listadas (opcional)
@@ -147,6 +148,18 @@ def gerar(ent, ant, base="."):
     ini, fim = date.fromisoformat(it["startDate"][:10]), date.fromisoformat(it["finishDate"][:10])
     cfg = mapa(abas["Config"])
     feriados = set(re.findall(r"\d{4}-\d{2}-\d{2}", str(cfg.get("Feriados", ""))))
+    # Days off do time (ADO) entram em Feriados. Guarda-se quais vieram do ADO para que um day off cancelado saia
+    # da lista sem apagar os feriados cadastrados pelo dono nem os days off de sprints anteriores.
+    folgas = set(ant.get("folgas_time", []))
+    if "folgas_time" in ent:
+        desta = {f for f in folgas if ini.isoformat() <= f <= fim.isoformat()}
+        feriados -= desta
+        novas = set(ent["folgas_time"]) - feriados
+        folgas = (folgas - desta) | novas
+        feriados |= novas
+        for l in abas["Config"][1:]:
+            if l[0] == "Feriados":
+                l[1] = ";".join(sorted(feriados))
     uteis = dias_uteis(ini, fim, feriados)
     for l in abas["Config"][1:]:
         if l[0] == "Data início da sprint":
@@ -275,7 +288,7 @@ def gerar(ent, ant, base="."):
     novo_json = {
         "versao": 1, "atualizado_em": agora.isoformat(timespec="seconds"), "origem": "Azure DevOps (Produto Fiscal Brasil)",
         "nao_atualizados": sorted(set(OUTROS) - set(ent.get("indicadores", {}))) + ([] if feats else ["Features"]),
-        "impedidos_desde": desde, "abas": {a: abas[a] for a in ABAS}}
+        "impedidos_desde": desde, "folgas_time": sorted(folgas), "abas": {a: abas[a] for a in ABAS}}
     validar(novo_json, ant, ids)
     return novo_json
 

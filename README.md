@@ -34,6 +34,8 @@ Não há regra que os calcule a partir do Azure DevOps. Informe o valor à rotin
 Cycle Time, Lead Time, Indicadores de Produto, progresso das features (a concluída fica com 100), Motivo do Carry-over, Capacidade, Alertas_Status, Config
 (limites e feriados) e Horas Planejadas (sem valor informado, uma sprint nova começa com a soma das estimativas).
 
+Os days off do time cadastrados na capacity do Azure DevOps entram sozinhos em `Feriados` e não contam como dia útil da sprint.
+
 ```json
 "manuais": { "CycleTime": { "Dez": [45] }, "Sprint": { "Horas Planejadas": [364.5] } },
 "motivos_carryover": { "10012": "Dependência" }

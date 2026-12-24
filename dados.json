@@ -1,9 +1,10 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-24T02:26:54-03:00",
+  "atualizado_em": "2026-12-24T02:36:56-03:00",
   "origem": "Azure DevOps (Produto Fiscal Brasil)",
   "nao_atualizados": [],
   "impedidos_desde": {"9568": "2026-12-22", "10008": "2026-12-24", "10012": "2026-12-17", "10020": "2026-12-17", "10101": "2026-12-22", "10188": "2026-12-18", "10321": "2026-12-22", "10353": "2026-12-18", "10358": "2026-12-18", "10414": "2026-12-24", "10415": "2026-12-24"},
+  "folgas_time": ["2026-12-24", "2026-12-31"],
   "abas": {
     "Sprint": [
       ["Campo", "Valor", "Observação"],
@@ -11,15 +12,15 @@
       ["Link Azure DevOps", "https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_sprints/taskboard/Produto%20Fiscal%20Brasil%20Team/Produto%20Fiscal%20Brasil/2026/VFC.26.12.2", "URL do board da sprint"],
       ["Data Início", "2026-12-22", "AAAA-MM-DD"],
       ["Data Fim", "2027-01-01", "AAAA-MM-DD"],
-      ["Dia Atual", 3, "Dia corrido dentro da sprint"],
-      ["Total de Dias", 7, "Duração total da sprint em dias úteis/corridos"],
+      ["Dia Atual", 2, "Dia corrido dentro da sprint"],
+      ["Total de Dias", 5, "Duração total da sprint em dias úteis/corridos"],
       ["Impedimentos (qtd.)", 11, "Total de impedimentos ativos"],
       ["A Fazer (qtd.)", 50, "Itens no status To Do"],
       ["Em Andamento (qtd.)", 15, "Itens em progresso"],
       ["Concluído (qtd.)", 60, "Itens finalizados na sprint"],
       ["Horas Trabalhadas", 297.67, "Horas apontadas até o momento"],
       ["Horas Planejadas", 364.5, "Capacidade planejada da sprint"],
-      ["% Tempo Decorrido", "42,9%", "Calculado automaticamente"],
+      ["% Tempo Decorrido", "40,0%", "Calculado automaticamente"],
       ["Total de Itens", 125, "Soma automática"],
       ["% A Fazer", "40,0%", "Calculado automaticamente"],
       ["% Em Andamento", "12,0%", "Calculado automaticamente"],
@@ -43,12 +44,10 @@
     "Burndown": [
       ["Dia", "Esforço Ideal (horas)", "Esforço Real (horas)", "Desvio (Real - Ideal)"],
       ["D1", 364.5, 166.5, -198],
-      ["D2", 303.8, 141.5, -162.3],
-      ["D3", 243.0, 155.5, -87.5],
-      ["D4", 182.3, "", ""],
-      ["D5", 121.5, "", ""],
-      ["D6", 60.8, "", ""],
-      ["D7", 0.0, "", ""]
+      ["D2", 273.4, 141.5, -131.9],
+      ["D3", 182.3, "", ""],
+      ["D4", 91.1, "", ""],
+      ["D5", 0.0, "", ""]
     ],
     "Velocity": [
       ["Sprint", "Planejado", "Concluído", "Concluído c/ Atraso", "Incompleto", "Total Entregue", "% Entrega"],
@@ -355,7 +354,7 @@
       ["Concentração mínima (qtd)", 3, "R8: mínimo de relações pendentes"],
       ["Amostra mínima", 5, "Abaixo disso, métricas de fluxo avisam amostra pequena"],
       ["Ritmo mínimo (%)", 80, "R10: ritmo observado vs necessário"],
-      ["Feriados", "2026-12-25;2027-01-01", "Datas AAAA-MM-DD separadas por ; (excluídas dos dias úteis)"],
+      ["Feriados", "2026-12-24;2026-12-25;2026-12-31;2027-01-01", "Datas AAAA-MM-DD separadas por ; (excluídas dos dias úteis)"],
       ["URL base Work Item", "", "Ex.: https://dev.azure.com/ORG/PROJETO/_workitems/edit (vazio = derivada do link da sprint)"],
       ["Severidade R1", "Alto", "Crítico, Alto, Médio, Baixo ou Informativo"],
       ["Severidade R2", "Médio", "Crítico, Alto, Médio, Baixo ou Informativo"],
