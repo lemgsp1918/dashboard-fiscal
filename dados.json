@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-24T18:08:53-03:00",
+  "atualizado_em": "2026-12-25T13:58:05-03:00",
   "origem": "Azure DevOps (Produto Fiscal Brasil)",
   "nao_atualizados": [],
   "impedidos_desde": {"9568": "2026-12-22", "10008": "2026-12-24", "10012": "2026-12-17", "10020": "2026-12-17", "10101": "2026-12-22", "10188": "2026-12-18", "10321": "2026-12-22", "10353": "2026-12-18", "10358": "2026-12-18", "10414": "2026-12-24", "10415": "2026-12-24"},
@@ -29,17 +29,17 @@
     ],
     "Impedimentos": [
       ["Nome do Impedimento", "Item / Contexto Relacionado", "Dias Bloqueado"],
-      ["10012", "[Front] Integração com APIs", 7],
-      ["10020", "[Front] Testes e validação", 7],
-      ["10188", "Back - Deploy TEST", 6],
-      ["10353", "[BACK] Terminar de integrar com a parte da Arquitetura (Credenciais) e adicionar tabela de/para TipoDocumento", 6],
-      ["10358", "[Front] Validar integração", 6],
-      ["9568", "Deploy ambiente de Produção - FT 9002", 2],
-      ["10101", "Deploy ambiente de Produção - FT 9539", 2],
-      ["10321", "Deploy ambiente de Produção - FT 9773", 2],
-      ["10008", "[FRONT] Disponibilização do manual de usuário", 0],
-      ["10414", "[Front] Adequar campos FCP/FECP", 0],
-      ["10415", "[Front] Adequar layout visual CBS/IBS", 0]
+      ["10012", "[Front] Integração com APIs", 8],
+      ["10020", "[Front] Testes e validação", 8],
+      ["10188", "Back - Deploy TEST", 7],
+      ["10353", "[BACK] Terminar de integrar com a parte da Arquitetura (Credenciais) e adicionar tabela de/para TipoDocumento", 7],
+      ["10358", "[Front] Validar integração", 7],
+      ["9568", "Deploy ambiente de Produção - FT 9002", 3],
+      ["10101", "Deploy ambiente de Produção - FT 9539", 3],
+      ["10321", "Deploy ambiente de Produção - FT 9773", 3],
+      ["10008", "[FRONT] Disponibilização do manual de usuário", 1],
+      ["10414", "[Front] Adequar campos FCP/FECP", 1],
+      ["10415", "[Front] Adequar layout visual CBS/IBS", 1]
     ],
     "Burndown": [
       ["Dia", "Esforço Ideal (horas)", "Esforço Real (horas)", "Desvio (Real - Ideal)"],
