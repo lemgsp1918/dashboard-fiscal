@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-27T10:09:17-03:00",
+  "atualizado_em": "2026-12-27T10:22:14-03:00",
   "origem": "Azure DevOps (Produto Fiscal Brasil)",
   "nao_atualizados": [],
   "impedidos_desde": {"9568": "2026-12-22", "10008": "2026-12-24", "10012": "2026-12-17", "10020": "2026-12-17", "10101": "2026-12-22", "10188": "2026-12-18", "10321": "2026-12-22", "10353": "2026-12-18", "10358": "2026-12-18", "10414": "2026-12-24", "10415": "2026-12-24"},
@@ -90,8 +90,7 @@
       ["Indicador", "Valor Atual", "Meta", "Unidade", "Detalhe"],
       ["Total de Features", 46, "", "", "22 concluídas, 24 em aberto"],
       ["Percentual de Completude de Features", 47.8, 100, "%", "22 de 46 Features concluídas. Cards encerrados: 98 de 143"],
-      ["Features Entregues no Trimestre", 2, 3, "itens", ""],
-      ["Atualizado em", "out. 2026", "", "", ""]
+      ["Features Entregues no Trimestre", 11, 3, "itens", "4º trimestre de 2026 (out. a dez.)"]
     ],
     "Features": [
       ["ID", "Título", "Status", "Progresso", "Link", "Cards Encerrados", "Cards Total"],
