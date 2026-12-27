@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-27T10:22:14-03:00",
+  "atualizado_em": "2026-12-27T10:46:53-03:00",
   "origem": "Azure DevOps (Produto Fiscal Brasil)",
   "nao_atualizados": [],
   "impedidos_desde": {"9568": "2026-12-22", "10008": "2026-12-24", "10012": "2026-12-17", "10020": "2026-12-17", "10101": "2026-12-22", "10188": "2026-12-18", "10321": "2026-12-22", "10353": "2026-12-18", "10358": "2026-12-18", "10414": "2026-12-24", "10415": "2026-12-24"},
@@ -379,16 +379,17 @@
     ],
     "Capacidade": [
       ["Pessoa", "Dedicação (%)", "Dias de Ausência"],
-      ["Bruna Furtado", 100, 0],
+      ["Bruna Furtado", 100, 3],
       ["Bruno Guedes", 100, 0],
-      ["Douglas Silva", 66.7, 0],
+      ["Douglas Silva", 66.67, 0],
       ["Gabriel Correa", 50, 0],
-      ["Gabriel Martins", 100, 0],
-      ["Higor", 16.67, 0],
+      ["Higor Almeida", 50, 0],
       ["Ismael Patrick", 100, 0],
-      ["Lais Mendanha", 83.33, 0],
+      ["Johnatas Silva", 100, 0],
+      ["Lais Mendanha", 133.33, 0],
       ["Leonardo Sepulveda", 100, 0],
-      ["Paulo Neto", 0, 0],
+      ["Nestor Rodrigues", 100, 0],
+      ["Paulo Neto", 100, 3],
       ["Samuel Souza", 100, 0]
     ],
     "Alertas_Status": [
