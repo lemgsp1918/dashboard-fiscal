@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-28T08:20:26-03:00",
+  "atualizado_em": "2026-12-28T09:20:22-03:00",
   "origem": "Azure DevOps (Produto Fiscal Brasil)",
   "nao_atualizados": [],
   "impedidos_desde": {"9568": "2026-12-22", "10008": "2026-12-24", "10012": "2026-12-17", "10020": "2026-12-17", "10101": "2026-12-22", "10188": "2026-12-18", "10321": "2026-12-22", "10353": "2026-12-18", "10358": "2026-12-18", "10414": "2026-12-24", "10415": "2026-12-24"},
@@ -15,17 +15,17 @@
       ["Dia Atual", 3, "Dia corrido dentro da sprint"],
       ["Total de Dias", 5, "Duração total da sprint em dias úteis/corridos"],
       ["Impedimentos (qtd.)", 11, "Total de impedimentos ativos"],
-      ["A Fazer (qtd.)", 50, "Itens no status To Do"],
+      ["A Fazer (qtd.)", 49, "Itens no status To Do"],
       ["Em Andamento (qtd.)", 15, "Itens em progresso"],
-      ["Concluído (qtd.)", 60, "Itens finalizados na sprint"],
-      ["Horas Trabalhadas", 297.67, "Horas apontadas até o momento"],
+      ["Concluído (qtd.)", 61, "Itens finalizados na sprint"],
+      ["Horas Trabalhadas", 300.67, "Horas apontadas até o momento"],
       ["Horas Planejadas", 364.5, "Capacidade planejada da sprint"],
       ["% Tempo Decorrido", "60,0%", "Calculado automaticamente"],
       ["Total de Itens", 125, "Soma automática"],
-      ["% A Fazer", "40,0%", "Calculado automaticamente"],
+      ["% A Fazer", "39,2%", "Calculado automaticamente"],
       ["% Em Andamento", "12,0%", "Calculado automaticamente"],
-      ["% Concluído", "48,0%", "Calculado automaticamente"],
-      ["% Horas Utilizadas", "81,7%", "Calculado automaticamente"]
+      ["% Concluído", "48,8%", "Calculado automaticamente"],
+      ["% Horas Utilizadas", "82,5%", "Calculado automaticamente"]
     ],
     "Impedimentos": [
       ["Nome do Impedimento", "Item / Contexto Relacionado", "Dias Bloqueado"],
@@ -45,7 +45,7 @@
       ["Dia", "Esforço Ideal (horas)", "Esforço Real (horas)", "Desvio (Real - Ideal)"],
       ["D1", 364.5, 166.5, -198],
       ["D2", 273.4, 141.5, -131.9],
-      ["D3", 182.3, 155.5, -26.8],
+      ["D3", 182.3, 152.5, -29.8],
       ["D4", 91.1, "", ""],
       ["D5", 0.0, "", ""]
     ],
@@ -56,7 +56,7 @@
       ["VFC.26.11.1", 581, 466, 0, 50, 516, "89%"],
       ["VFC.26.11.2", 305.5, 324.8, 0, 6, 330.8, "108%"],
       ["VFC.26.12.1", 564, 602.25, 0, 56, 658.25, "117%"],
-      ["VFC.26.12.2", 364.5, 297.67, 0, 13, 310.67, "85%"]
+      ["VFC.26.12.2", 364.5, 300.67, 0, 13, 313.67, "86%"]
     ],
     "CycleTime": [
       ["Sprint", "Cycle Time (dias)"],
@@ -89,7 +89,7 @@
     "Indicadores de Produto": [
       ["Indicador", "Valor Atual", "Meta", "Unidade", "Detalhe"],
       ["Total de Features", 46, "", "", "22 concluídas, 24 em aberto"],
-      ["Percentual de Completude de Features", 47.8, 100, "%", "22 de 46 Features concluídas. Cards encerrados: 98 de 143"],
+      ["Percentual de Completude de Features", 47.8, 100, "%", "22 de 46 Features concluídas. Cards encerrados: 99 de 143"],
       ["Features Entregues no Trimestre", 11, 3, "itens", "4º trimestre de 2026 (out. a dez.)"]
     ],
     "Features": [
@@ -139,7 +139,7 @@
       [10076, "ECD // Desenvolvimento Bloco K: Conglomerados Econômicos", "Backlog Sprint", 0, "https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_workitems/edit/10076/?view=edit", 0, 1],
       [10354, "REINF//  Desenvolvimento de carga evento R-4080 - Grande Volume", "Backlog Sprint", 0, "https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_workitems/edit/10354/?view=edit", 0, 2],
       [10355, "Obrigações Municipais // Município Salvador - migração", "Backlog Sprint", 50, "https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_workitems/edit/10355/?view=edit", 1, 2],
-      [10356, "DeRe // Eventos Mensais - complemento D1199_Versão 1.4.0", "Backlog Sprint", 0, "https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_workitems/edit/10356/?view=edit", 0, 2]
+      [10356, "DeRe // Eventos Mensais - complemento D1199_Versão 1.4.0", "Backlog Sprint", 50, "https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_workitems/edit/10356/?view=edit", 1, 2]
     ],
     "Itens": [
       ["ID", "Título", "Tipo", "Estado", "Responsável", "Equipe", "Sprint", "ID Pai", "Estimativa Original (h)", "Trabalho Concluído (h)", "Trabalho Restante (h)", "Atividade", "Data Criação", "Data Início", "Data Conclusão", "Data Entrada na Sprint", "Última Atualização", "Link", "Acordo da Sprint", "Data Mudança de Estado", "Prioridade", "Sprints Anteriores", "Motivo do Carry-over"],
@@ -231,7 +231,7 @@
       [10334, "[BACK] Mensagens da apuração em português", "Task", "To do", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10324, 1.5, "", 1.5, "Backend", "2026-12-16 19:53", "", "", "2026-12-22", "2026-12-16 19:55", "", "", "2026-12-16 19:53", "", "", ""],
       [10353, "[BACK] Terminar de integrar com a parte da Arquitetura (Credenciais) e adicionar tabela de/para TipoDocumento", "Task", "To do", "Bruna Furtado", "Produto Fiscal Brasil", "VFC.26.12.2", 10011, 2.0, "", 2.0, "Backend", "2026-12-18 08:58", "", "", "2026-12-22", "2026-12-23 17:15", "", "", "2026-12-18 08:58", "", "", ""],
       [10358, "[Front] Validar integração", "Task", "To do", "Ismael Patrick", "Produto Fiscal Brasil", "VFC.26.12.2", 10324, 8.0, 0.0, 8.0, "Frontend", "2026-12-18 11:00", "", "", "2026-12-22", "2026-12-18 16:00", "", "", "2026-12-18 11:00", "", "", ""],
-      [10359, "Entendimento, elaboração da DT e criação das tarefas + estimativas - EF 10356 DeRe // Eventos Mensais - complemento D1199_Versão 1.4.0", "User Story", "Pronta para Sprint", "Andreza Roberta", "Produto Fiscal Brasil", "VFC.26.12.2", 10356, "", "", "", "", "2026-12-18 11:14", "2026-12-18 12:21", "", "2026-12-22", "2026-12-21 14:53", "", "Refinamento", "2026-12-18 12:21", 27313987.0, "", ""],
+      [10359, "Entendimento, elaboração da DT e criação das tarefas + estimativas - EF 10356 DeRe // Eventos Mensais - complemento D1199_Versão 1.4.0", "User Story", "Concluído", "Andreza Roberta", "Produto Fiscal Brasil", "VFC.26.12.2", 10356, "", "", "", "", "2026-12-18 11:14", "2026-12-18 12:21", "2026-12-28 09:09", "2026-12-22", "2026-12-28 09:09", "", "Refinamento", "2026-12-28 09:09", 27313987.0, "", ""],
       [10362, "Entendimento para refinamento funcional", "Task", "Concluído", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10359, 2.0, 2.0, 0.0, "Backend", "2026-12-18 11:30", "2026-12-22 09:28", "2026-12-22 18:24", "2026-12-22", "2026-12-22 18:24", "", "", "2026-12-22 18:24", 400000000.0, "", ""],
       [10363, "Entendimento para refinamento funcional", "Task", "Concluído", "Ismael Patrick", "Produto Fiscal Brasil", "VFC.26.12.2", 10359, 2.0, 2.0, 0.0, "Frontend", "2026-12-18 11:31", "2026-12-22 07:21", "2026-12-22 14:36", "2026-12-22", "2026-12-22 14:36", "", "", "2026-12-22 14:36", 600000000.0, "", ""],
       [10364, "Reunião de Refinamento Funcional", "Task", "Concluído", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10359, 2.0, 2.0, 0.0, "Backend", "2026-12-18 11:33", "", "2026-12-22 18:24", "2026-12-22", "2026-12-22 18:24", "", "", "2026-12-22 18:24", 800000000.0, "", ""],
@@ -240,7 +240,7 @@
       [10367, "Elaboração da DT + Criação de Cards/Estimativas + Refinamento Técnico", "Task", "Concluído", "Ismael Patrick", "Produto Fiscal Brasil", "VFC.26.12.2", 10359, 3.0, 3.0, 0.0, "Frontend", "2026-12-18 11:36", "2026-12-22 16:54", "2026-12-23 10:33", "2026-12-22", "2026-12-23 10:33", "", "", "2026-12-23 10:33", 1600000000.0, "", ""],
       [10368, "Entendimento para refinamento funcional", "Task", "Concluído", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10359, 2.0, 2.0, 0.0, "QA", "2026-12-18 11:37", "2026-12-21 15:49", "2026-12-21 18:02", "2026-12-22", "2026-12-21 18:02", "", "", "2026-12-21 18:02", 200000000.0, "", ""],
       [10369, "Reunião de Refinamento Funcional", "Task", "Concluído", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10359, 2.0, 1.5, 0.5, "QA", "2026-12-18 11:38", "", "2026-12-23 09:34", "2026-12-22", "2026-12-23 09:34", "", "", "2026-12-23 09:34", 1200000000.0, "", ""],
-      [10370, "Elaboração da DT + Criação de Cards/Estimativas + Refinamento Técnico", "Task", "To do", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10359, 3.0, "", 3.0, "QA", "2026-12-18 11:38", "", "", "2026-12-22", "2026-12-18 12:24", "", "", "2026-12-18 11:38", 1800000000.0, "", ""],
+      [10370, "Elaboração da DT + Criação de Cards/Estimativas + Refinamento Técnico", "Task", "Concluído", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10359, 3.0, 3.0, 0.0, "QA", "2026-12-18 11:38", "", "2026-12-28 09:09", "2026-12-22", "2026-12-28 09:09", "", "", "2026-12-28 09:09", 1800000000.0, "", ""],
       [10375, "Elaboração da DT + Criação de Cards/Estimativas + Refinamento Técnico", "Task", "Concluído", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10380, 3.0, 3.0, 0.0, "Backend", "2026-12-18 11:39", "2026-12-23 09:31", "2026-12-23 16:55", "2026-12-22", "2026-12-23 16:55", "", "", "2026-12-23 16:55", 1200000000.0, "", ""],
       [10380, "Entendimento, elaboração da DT e criação das tarefas + estimativas - EF 10355 Obrigações Municipais // Município Salvador - migração", "User Story", "Concluído", "Luciana Bernardino", "Produto Fiscal Brasil", "VFC.26.12.2", 10355, "", "", "", "", "2026-12-18 11:40", "2026-12-18 12:21", "2026-12-23 16:55", "2026-12-22", "2026-12-23 16:55", "", "Refinamento", "2026-12-23 16:55", 27308761.0, "", ""],
       [10381, "Entendimento para refinamento funcional", "Task", "To do", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 2.0, "", 2.0, "Backend", "2026-12-18 11:40", "", "", "2026-12-22", "2026-12-21 16:09", "", "", "2026-12-18 11:40", 200000000.0, "", ""],
@@ -315,7 +315,7 @@
       ["2026-12-22", "VFC.26.12.2", 364.5, 239.5, 166.5, 23, 2],
       ["2026-12-23", "VFC.26.12.2", 364.5, 266, 141.5, 23, 2],
       ["2026-12-24", "VFC.26.12.2", 409.5, 297.67, 155.5, 24, 3],
-      ["2026-12-28", "VFC.26.12.2", 409.5, 297.67, 155.5, 24, 3]
+      ["2026-12-28", "VFC.26.12.2", 409.5, 300.67, 152.5, 24, 4]
     ],
     "Config": [
       ["Parâmetro", "Valor", "Observação"],
