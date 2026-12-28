@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-27T12:09:14-03:00",
+  "atualizado_em": "2026-12-28T08:20:26-03:00",
   "origem": "Azure DevOps (Produto Fiscal Brasil)",
   "nao_atualizados": [],
   "impedidos_desde": {"9568": "2026-12-22", "10008": "2026-12-24", "10012": "2026-12-17", "10020": "2026-12-17", "10101": "2026-12-22", "10188": "2026-12-18", "10321": "2026-12-22", "10353": "2026-12-18", "10358": "2026-12-18", "10414": "2026-12-24", "10415": "2026-12-24"},
@@ -12,7 +12,7 @@
       ["Link Azure DevOps", "https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_sprints/taskboard/Produto%20Fiscal%20Brasil%20Team/Produto%20Fiscal%20Brasil/2026/VFC.26.12.2", "URL do board da sprint"],
       ["Data Início", "2026-12-22", "AAAA-MM-DD"],
       ["Data Fim", "2027-01-01", "AAAA-MM-DD"],
-      ["Dia Atual", 2, "Dia corrido dentro da sprint"],
+      ["Dia Atual", 3, "Dia corrido dentro da sprint"],
       ["Total de Dias", 5, "Duração total da sprint em dias úteis/corridos"],
       ["Impedimentos (qtd.)", 11, "Total de impedimentos ativos"],
       ["A Fazer (qtd.)", 50, "Itens no status To Do"],
@@ -20,7 +20,7 @@
       ["Concluído (qtd.)", 60, "Itens finalizados na sprint"],
       ["Horas Trabalhadas", 297.67, "Horas apontadas até o momento"],
       ["Horas Planejadas", 364.5, "Capacidade planejada da sprint"],
-      ["% Tempo Decorrido", "40,0%", "Calculado automaticamente"],
+      ["% Tempo Decorrido", "60,0%", "Calculado automaticamente"],
       ["Total de Itens", 125, "Soma automática"],
       ["% A Fazer", "40,0%", "Calculado automaticamente"],
       ["% Em Andamento", "12,0%", "Calculado automaticamente"],
@@ -29,23 +29,23 @@
     ],
     "Impedimentos": [
       ["Nome do Impedimento", "Item / Contexto Relacionado", "Dias Bloqueado"],
-      ["10012", "[Front] Integração com APIs", 10],
-      ["10020", "[Front] Testes e validação", 10],
-      ["10188", "Back - Deploy TEST", 9],
-      ["10353", "[BACK] Terminar de integrar com a parte da Arquitetura (Credenciais) e adicionar tabela de/para TipoDocumento", 9],
-      ["10358", "[Front] Validar integração", 9],
-      ["9568", "Deploy ambiente de Produção - FT 9002", 5],
-      ["10101", "Deploy ambiente de Produção - FT 9539", 5],
-      ["10321", "Deploy ambiente de Produção - FT 9773", 5],
-      ["10008", "[FRONT] Disponibilização do manual de usuário", 3],
-      ["10414", "[Front] Adequar campos FCP/FECP", 3],
-      ["10415", "[Front] Adequar layout visual CBS/IBS", 3]
+      ["10012", "[Front] Integração com APIs", 11],
+      ["10020", "[Front] Testes e validação", 11],
+      ["10188", "Back - Deploy TEST", 10],
+      ["10353", "[BACK] Terminar de integrar com a parte da Arquitetura (Credenciais) e adicionar tabela de/para TipoDocumento", 10],
+      ["10358", "[Front] Validar integração", 10],
+      ["9568", "Deploy ambiente de Produção - FT 9002", 6],
+      ["10101", "Deploy ambiente de Produção - FT 9539", 6],
+      ["10321", "Deploy ambiente de Produção - FT 9773", 6],
+      ["10008", "[FRONT] Disponibilização do manual de usuário", 4],
+      ["10414", "[Front] Adequar campos FCP/FECP", 4],
+      ["10415", "[Front] Adequar layout visual CBS/IBS", 4]
     ],
     "Burndown": [
       ["Dia", "Esforço Ideal (horas)", "Esforço Real (horas)", "Desvio (Real - Ideal)"],
       ["D1", 364.5, 166.5, -198],
       ["D2", 273.4, 141.5, -131.9],
-      ["D3", 182.3, "", ""],
+      ["D3", 182.3, 155.5, -26.8],
       ["D4", 91.1, "", ""],
       ["D5", 0.0, "", ""]
     ],
@@ -314,7 +314,8 @@
       ["2026-12-17", "VFC.26.12.1", 721.5, 602.25, 227, 25, 3],
       ["2026-12-22", "VFC.26.12.2", 364.5, 239.5, 166.5, 23, 2],
       ["2026-12-23", "VFC.26.12.2", 364.5, 266, 141.5, 23, 2],
-      ["2026-12-24", "VFC.26.12.2", 409.5, 297.67, 155.5, 24, 3]
+      ["2026-12-24", "VFC.26.12.2", 409.5, 297.67, 155.5, 24, 3],
+      ["2026-12-28", "VFC.26.12.2", 409.5, 297.67, 155.5, 24, 3]
     ],
     "Config": [
       ["Parâmetro", "Valor", "Observação"],
@@ -351,7 +352,7 @@
     ],
     "Capacidade": [
       ["Pessoa", "Dedicação (%)", "Dias de Ausência"],
-      ["Bruna Furtado", 100, 3],
+      ["Bruna Furtado", 100, 2],
       ["Bruno Guedes", 100, 0],
       ["Douglas Silva", 66.67, 0],
       ["Gabriel Correa", 50, 0],
@@ -361,7 +362,7 @@
       ["Lais Mendanha", 133.33, 0],
       ["Leonardo Sepulveda", 100, 0],
       ["Nestor Rodrigues", 100, 0],
-      ["Paulo Neto", 100, 3],
+      ["Paulo Neto", 100, 2],
       ["Samuel Souza", 100, 0]
     ],
     "Alertas_Status": [
