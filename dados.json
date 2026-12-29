@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-29T12:14:11-03:00",
+  "atualizado_em": "2026-12-29T13:00:09-03:00",
   "origem": "Azure DevOps (Produto Fiscal Brasil)",
   "nao_atualizados": [],
   "impedidos_desde": {"9568": "2026-12-22", "10008": "2026-12-24", "10012": "2026-12-17", "10020": "2026-12-17", "10107": "2026-12-29", "10188": "2026-12-18", "10321": "2026-12-22", "10353": "2026-12-18", "10358": "2026-12-18"},
@@ -15,16 +15,16 @@
       ["Dia Atual", 4, "Dia corrido dentro da sprint"],
       ["Total de Dias", 5, "Duração total da sprint em dias úteis/corridos"],
       ["Impedimentos (qtd.)", 9, "Total de impedimentos ativos"],
-      ["A Fazer (qtd.)", 37, "Itens no status To Do"],
+      ["A Fazer (qtd.)", 38, "Itens no status To Do"],
       ["Em Andamento (qtd.)", 18, "Itens em progresso"],
       ["Concluído (qtd.)", 74, "Itens finalizados na sprint"],
       ["Horas Trabalhadas", 347.17, "Horas apontadas até o momento"],
       ["Horas Planejadas", 364.5, "Capacidade planejada da sprint"],
       ["% Tempo Decorrido", "80,0%", "Calculado automaticamente"],
-      ["Total de Itens", 129, "Soma automática"],
-      ["% A Fazer", "28,7%", "Calculado automaticamente"],
-      ["% Em Andamento", "14,0%", "Calculado automaticamente"],
-      ["% Concluído", "57,4%", "Calculado automaticamente"],
+      ["Total de Itens", 130, "Soma automática"],
+      ["% A Fazer", "29,2%", "Calculado automaticamente"],
+      ["% Em Andamento", "13,8%", "Calculado automaticamente"],
+      ["% Concluído", "56,9%", "Calculado automaticamente"],
       ["% Horas Utilizadas", "95,2%", "Calculado automaticamente"]
     ],
     "Impedimentos": [
@@ -44,7 +44,7 @@
       ["D1", 364.5, 166.5, -198],
       ["D2", 273.4, 141.5, -131.9],
       ["D3", 182.3, 127.5, -54.8],
-      ["D4", 91.1, 100, 8.9],
+      ["D4", 91.1, 102, 10.9],
       ["D5", 0.0, "", ""]
     ],
     "Velocity": [
@@ -293,7 +293,8 @@
       [10492, "[HOM] Destaque e controle de exibição das pendências", "Task", "Concluído", "Douglas Silva", "Produto Fiscal Brasil", "VFC.26.12.2", 10104, 2.0, 2.0, 0.0, "Frontend", "2026-12-28 10:05", "", "2026-12-29 09:42", "2026-12-28", "2026-12-29 09:42", "", "", "2026-12-29 09:42", "", "", ""],
       [10502, "Validação QA em TEST - US 10412 Reestruturar campos de FCP/FECP para dentro de ICMS_ST e DIFAL_INBOUND", "Task", "Concluído", "Luciana Bernardino", "Produto Fiscal Brasil", "VFC.26.12.2", 10412, 2.0, 0.5, 1.5, "QA", "2026-12-29 09:19", "2026-12-29 11:13", "2026-12-29 11:32", "2026-12-29", "2026-12-29 11:32", "", "", "2026-12-29 11:32", "", "", ""],
       [10503, "[HOM] Erro ao gerar DRE", "Bug", "To do", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10085, 2.0, 0.0, 2.0, "Backend", "2026-12-29 10:37", "", "", "2026-12-29", "2026-12-29 10:38", "", "", "2026-12-29 10:37", "", "", ""],
-      [10504, "[BACK] Deploy em HMG", "Task", "To do", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10090, 1.5, "", 1.5, "Backend", "2026-12-29 12:05", "", "", "2026-12-29", "2026-12-29 12:08", "", "", "2026-12-29 12:05", 1999955279.0, "", ""]
+      [10504, "[BACK] Deploy em HMG", "Task", "To do", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10090, 1.5, "", 1.5, "Backend", "2026-12-29 12:05", "", "", "2026-12-29", "2026-12-29 12:08", "", "", "2026-12-29 12:05", 1999955279.0, "", ""],
+      [10505, "[HOM] Ajustar cálculo de empate conforme RN-12 e ordenar contas com pendências no topo", "Task", "To do", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10104, 2.0, 0.0, 2.0, "Backend", "2026-12-29 12:56", "", "", "2026-12-29", "2026-12-29 12:56", "", "", "2026-12-29 12:56", "", "", ""]
     ],
     "Dependencias": [
       ["ID A", "Relação", "ID B"],
@@ -318,7 +319,7 @@
       ["2026-12-23", "VFC.26.12.2", 364.5, 266, 141.5, 23, 2],
       ["2026-12-24", "VFC.26.12.2", 409.5, 297.67, 155.5, 24, 3],
       ["2026-12-28", "VFC.26.12.2", 401.5, 317.67, 127.5, 24, 4],
-      ["2026-12-29", "VFC.26.12.2", 405.5, 347.17, 100, 24, 5]
+      ["2026-12-29", "VFC.26.12.2", 407.5, 347.17, 102, 24, 5]
     ],
     "Config": [
       ["Parâmetro", "Valor", "Observação"],
