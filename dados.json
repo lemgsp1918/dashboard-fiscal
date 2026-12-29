@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-29T10:00:10-03:00",
+  "atualizado_em": "2026-12-29T11:00:08-03:00",
   "origem": "Azure DevOps (Produto Fiscal Brasil)",
   "nao_atualizados": [],
   "impedidos_desde": {"9568": "2026-12-22", "10008": "2026-12-24", "10012": "2026-12-17", "10020": "2026-12-17", "10101": "2026-12-22", "10188": "2026-12-18", "10321": "2026-12-22", "10353": "2026-12-18", "10358": "2026-12-18"},
@@ -15,16 +15,16 @@
       ["Dia Atual", 4, "Dia corrido dentro da sprint"],
       ["Total de Dias", 5, "Duração total da sprint em dias úteis/corridos"],
       ["Impedimentos (qtd.)", 9, "Total de impedimentos ativos"],
-      ["A Fazer (qtd.)", 37, "Itens no status To Do"],
+      ["A Fazer (qtd.)", 38, "Itens no status To Do"],
       ["Em Andamento (qtd.)", 20, "Itens em progresso"],
       ["Concluído (qtd.)", 70, "Itens finalizados na sprint"],
       ["Horas Trabalhadas", 336.67, "Horas apontadas até o momento"],
       ["Horas Planejadas", 364.5, "Capacidade planejada da sprint"],
       ["% Tempo Decorrido", "80,0%", "Calculado automaticamente"],
-      ["Total de Itens", 127, "Soma automática"],
-      ["% A Fazer", "29,1%", "Calculado automaticamente"],
-      ["% Em Andamento", "15,7%", "Calculado automaticamente"],
-      ["% Concluído", "55,1%", "Calculado automaticamente"],
+      ["Total de Itens", 128, "Soma automática"],
+      ["% A Fazer", "29,7%", "Calculado automaticamente"],
+      ["% Em Andamento", "15,6%", "Calculado automaticamente"],
+      ["% Concluído", "54,7%", "Calculado automaticamente"],
       ["% Horas Utilizadas", "92,4%", "Calculado automaticamente"]
     ],
     "Impedimentos": [
@@ -44,7 +44,7 @@
       ["D1", 364.5, 166.5, -198],
       ["D2", 273.4, 141.5, -131.9],
       ["D3", 182.3, 127.5, -54.8],
-      ["D4", 91.1, 108.5, 17.4],
+      ["D4", 91.1, 110.5, 19.4],
       ["D5", 0.0, "", ""]
     ],
     "Velocity": [
@@ -79,7 +79,7 @@
     "Outros Indicadores": [
       ["Campo", "Valor"],
       ["Impedimentos Fora da Sprint", 4],
-      ["Bugs", 1],
+      ["Bugs", 2],
       ["Em Refinamento", 3],
       ["Aguardando Homologação", 2],
       ["Aguardando Deploy PRD", 12]
@@ -291,7 +291,8 @@
       [10489, "[TEEST] Filtro exibe o ID do estabelecimento em vez do nome (RN16 / TC-08)", "Bug", "Concluído", "Ismael Patrick", "Produto Fiscal Brasil", "VFC.26.12.2", 10094, 2.0, 2.0, 0.0, "Frontend", "2026-12-23 17:23", "2026-12-23 18:02", "2026-12-23 18:04", "2026-12-23", "2026-12-28 14:27", "", "", "2026-12-23 18:04", "", "", ""],
       [10490, "[TEST] Lote com Código de Serviço Municipal vazio fica preso em \"Aguardando Retorno do Envio\"", "Bug", "To do", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10094, 2.0, 0.0, 2.0, "Backend", "2026-12-23 18:08", "", "", "2026-12-23", "2026-12-23 18:13", "", "", "2026-12-23 18:08", "", "", ""],
       [10492, "[HOM] Destaque e controle de exibição das pendências", "Task", "Concluído", "Douglas Silva", "Produto Fiscal Brasil", "VFC.26.12.2", 10104, 2.0, 2.0, 0.0, "Frontend", "2026-12-28 10:05", "", "2026-12-29 09:42", "2026-12-28", "2026-12-29 09:42", "", "", "2026-12-29 09:42", "", "", ""],
-      [10502, "Validação QA em TEST - US 10412 Reestruturar campos de FCP/FECP para dentro de ICMS_ST e DIFAL_INBOUND", "Task", "To do", "Luciana Bernardino", "Produto Fiscal Brasil", "VFC.26.12.2", 10412, 2.0, "", 2.0, "QA", "2026-12-29 09:19", "", "", "2026-12-29", "2026-12-29 09:21", "", "", "2026-12-29 09:19", "", "", ""]
+      [10502, "Validação QA em TEST - US 10412 Reestruturar campos de FCP/FECP para dentro de ICMS_ST e DIFAL_INBOUND", "Task", "To do", "Luciana Bernardino", "Produto Fiscal Brasil", "VFC.26.12.2", 10412, 2.0, "", 2.0, "QA", "2026-12-29 09:19", "", "", "2026-12-29", "2026-12-29 09:21", "", "", "2026-12-29 09:19", "", "", ""],
+      [10503, "[HOM] Erro ao gerar DRE", "Bug", "To do", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10085, 2.0, 0.0, 2.0, "Backend", "2026-12-29 10:37", "", "", "2026-12-29", "2026-12-29 10:38", "", "", "2026-12-29 10:37", "", "", ""]
     ],
     "Dependencias": [
       ["ID A", "Relação", "ID B"],
@@ -316,7 +317,7 @@
       ["2026-12-23", "VFC.26.12.2", 364.5, 266, 141.5, 23, 2],
       ["2026-12-24", "VFC.26.12.2", 409.5, 297.67, 155.5, 24, 3],
       ["2026-12-28", "VFC.26.12.2", 401.5, 317.67, 127.5, 24, 4],
-      ["2026-12-29", "VFC.26.12.2", 403.5, 336.67, 108.5, 24, 4]
+      ["2026-12-29", "VFC.26.12.2", 405.5, 336.67, 110.5, 24, 4]
     ],
     "Config": [
       ["Parâmetro", "Valor", "Observação"],
