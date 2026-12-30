@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-30T11:14:49-03:00",
+  "atualizado_em": "2026-12-30T13:28:56-03:00",
   "origem": "Azure DevOps (Produto Fiscal Brasil)",
   "nao_atualizados": [],
   "impedidos_desde": {"9568": "2026-12-22", "9631": "2026-12-30", "10008": "2026-12-24", "10012": "2026-12-17", "10020": "2026-12-17", "10107": "2026-12-29", "10321": "2026-12-22"},
@@ -15,17 +15,17 @@
       ["Dia Atual", 5, "Dia corrido dentro da sprint"],
       ["Total de Dias", 5, "Duração total da sprint em dias úteis/corridos"],
       ["Impedimentos (qtd.)", 7, "Total de impedimentos ativos"],
-      ["A Fazer (qtd.)", 48, "Itens no status To Do"],
-      ["Em Andamento (qtd.)", 19, "Itens em progresso"],
-      ["Concluído (qtd.)", 91, "Itens finalizados na sprint"],
-      ["Horas Trabalhadas", 394.17, "Horas apontadas até o momento"],
+      ["A Fazer (qtd.)", 46, "Itens no status To Do"],
+      ["Em Andamento (qtd.)", 20, "Itens em progresso"],
+      ["Concluído (qtd.)", 92, "Itens finalizados na sprint"],
+      ["Horas Trabalhadas", 399.17, "Horas apontadas até o momento"],
       ["Horas Planejadas", 364.5, "Capacidade planejada da sprint"],
       ["% Tempo Decorrido", "100,0%", "Calculado automaticamente"],
       ["Total de Itens", 158, "Soma automática"],
-      ["% A Fazer", "30,4%", "Calculado automaticamente"],
-      ["% Em Andamento", "12,0%", "Calculado automaticamente"],
-      ["% Concluído", "57,6%", "Calculado automaticamente"],
-      ["% Horas Utilizadas", "108,1%", "Calculado automaticamente"]
+      ["% A Fazer", "29,1%", "Calculado automaticamente"],
+      ["% Em Andamento", "12,7%", "Calculado automaticamente"],
+      ["% Concluído", "58,2%", "Calculado automaticamente"],
+      ["% Horas Utilizadas", "109,5%", "Calculado automaticamente"]
     ],
     "Impedimentos": [
       ["Nome do Impedimento", "Item / Contexto Relacionado", "Dias Bloqueado"],
@@ -43,7 +43,7 @@
       ["D2", 273.4, 141.5, -131.9],
       ["D3", 182.3, 127.5, -54.8],
       ["D4", 91.1, 103, 11.9],
-      ["D5", 0.0, 189.5, 189.5]
+      ["D5", 0.0, 183.5, 183.5]
     ],
     "Velocity": [
       ["Sprint", "Planejado", "Concluído", "Concluído c/ Atraso", "Incompleto", "Total Entregue", "% Entrega"],
@@ -52,7 +52,7 @@
       ["VFC.26.11.1", 581, 466, 0, 50, 516, "89%"],
       ["VFC.26.11.2", 305.5, 324.8, 0, 6, 330.8, "108%"],
       ["VFC.26.12.1", 564, 602.25, 0, 56, 658.25, "117%"],
-      ["VFC.26.12.2", 364.5, 394.17, 0, 15, 409.17, "112%"]
+      ["VFC.26.12.2", 364.5, 399.17, 0, 13, 412.17, "113%"]
     ],
     "CycleTime": [
       ["Sprint", "Cycle Time (dias)"],
@@ -147,8 +147,8 @@
       [8637, "[TESTE QA - HOM] Validação Funcional US 8351", "Task", "To do", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10086, 2.0, "", 2.0, "QA", "2026-09-14 10:22", "", "", "2026-12-08", "2026-12-21 15:09", "", "", "2026-09-14 10:22", 1333353415.0, "VFC.26.12.1", ""],
       [8639, "[TESTE QA - TEST] Validação Funcional US 8353", "Task", "To do", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10086, 2.0, "", 2.0, "QA", "2026-09-14 10:22", "", "", "2026-12-08", "2026-12-21 15:09", "", "", "2026-09-14 10:22", 1333356284.0, "VFC.26.12.1", ""],
       [8640, "[TESTE QA - TEST] Validação Funcional US 8354", "Task", "To do", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10086, 2.0, "", 2.0, "QA", "2026-09-14 10:23", "", "", "2026-12-08", "2026-12-21 15:09", "", "", "2026-09-14 10:23", 1333357718.0, "VFC.26.12.1", ""],
-      [9189, "Deploy para Homologação", "Task", "To do", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10097, 2.0, "", 2.0, "Backend", "2026-10-07 11:25", "", "", "2026-12-22", "2026-12-30 09:51", "", "", "2026-10-07 11:25", 666666667.0, "", ""],
-      [9190, "Deploy ambiente de Produção - FT 8614", "Task", "To do", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10097, 2.0, "", 2.0, "Backend", "2026-10-07 11:27", "", "", "2026-12-22", "2026-12-30 09:51", "", "", "2026-10-07 11:27", 1333333334.0, "", ""],
+      [9189, "Deploy para Homologação", "Task", "Concluído", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10097, 2.0, 1.0, 0.0, "Backend", "2026-10-07 11:25", "", "2026-12-30 12:17", "2026-12-22", "2026-12-30 12:17", "", "", "2026-12-30 12:17", 666666667.0, "", ""],
+      [9190, "Deploy ambiente de Produção - FT 8614", "Task", "Em Testes Técnicos", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10097, 2.0, 2.0, 0.0, "Backend", "2026-10-07 11:27", "2026-12-30 12:17", "", "2026-12-22", "2026-12-30 12:17", "", "", "2026-12-30 12:17", 1333333334.0, "", ""],
       [9558, "Deploy ambiente de Produção - FT 8986", "Task", "To do", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10085, 3.0, "", 3.0, "Backend", "2026-10-23 15:15", "", "", "2026-12-22", "2026-12-16 18:47", "", "", "2026-10-23 15:15", 1000000000.0, "", ""],
       [9568, "Deploy ambiente de Produção - FT 9002", "Task", "Revisão Técnica", "Bruna Furtado", "Produto Fiscal Brasil", "VFC.26.12.2", 10080, 3.0, 2.0, 0.0, "Backend", "2026-10-23 15:36", "2026-12-22 11:14", "", "2026-12-08", "2026-12-22 17:38", "", "", "2026-12-22 17:37", 1000000000.0, "VFC.26.12.1", ""],
       [9631, "[BACK] Deploy em HMG e PRD da DESET Petrolina", "Task", "To do", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10095, 3.0, "", 3.0, "Backend", "2026-10-28 19:02", "", "", "2026-12-22", "2026-12-30 10:56", "", "", "2026-10-28 19:02", 1000000000.0, "", ""],
@@ -285,7 +285,7 @@
       [10485, "[BACK] Transmissão de NFTS de Salvador", "Task", "Concluído", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10482, 6.0, 6.0, 0.0, "Backend", "2026-12-23 16:55", "2026-12-28 14:20", "2026-12-29 16:57", "2026-12-23", "2026-12-29 16:57", "", "", "2026-12-29 16:57", "", "", ""],
       [10486, "[BACK] Retorno e reenvio de NFTS de Salvador", "Task", "Concluído", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10482, 4.0, 4.0, 0.0, "Backend", "2026-12-23 16:55", "2026-12-28 16:35", "2026-12-29 16:57", "2026-12-23", "2026-12-29 16:57", "", "", "2026-12-29 16:57", "", "", ""],
       [10487, "[BACK] Cancelamento de NFTS de Salvador", "Task", "Concluído", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10482, 4.0, 4.0, 0.0, "Backend", "2026-12-23 16:55", "2026-12-29 16:57", "2026-12-29 16:58", "2026-12-23", "2026-12-29 16:58", "", "", "2026-12-29 16:58", "", "", ""],
-      [10488, "[BACK] Deploy em TEST da NFTS de Salvador", "Task", "Em Andamento", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10482, 2.0, "", 2.0, "Backend", "2026-12-23 16:55", "2026-12-30 10:53", "", "2026-12-23", "2026-12-30 10:53", "", "", "2026-12-30 10:53", "", "", ""],
+      [10488, "[BACK] Deploy em TEST da NFTS de Salvador", "Task", "Revisão Técnica", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10482, 2.0, 2.0, 0.0, "Backend", "2026-12-23 16:55", "2026-12-30 10:53", "", "2026-12-23", "2026-12-30 13:26", "", "", "2026-12-30 13:26", "", "", ""],
       [10489, "[TEEST] Filtro exibe o ID do estabelecimento em vez do nome (RN16 / TC-08)", "Bug", "Concluído", "Ismael Patrick", "Produto Fiscal Brasil", "VFC.26.12.2", 10094, 2.0, 2.0, 0.0, "Frontend", "2026-12-23 17:23", "2026-12-23 18:02", "2026-12-23 18:04", "2026-12-23", "2026-12-28 14:27", "", "", "2026-12-23 18:04", "", "", ""],
       [10490, "[TEST] Lote com Código de Serviço Municipal vazio fica preso em \"Aguardando Retorno do Envio\"", "Bug", "Concluído", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10094, 2.0, 2.0, 0.0, "Backend", "2026-12-23 18:08", "", "2026-12-29 12:11", "2026-12-23", "2026-12-29 12:11", "", "", "2026-12-29 12:11", "", "", ""],
       [10492, "[HOM] Destaque e controle de exibição das pendências", "Task", "Concluído", "Douglas Silva", "Produto Fiscal Brasil", "VFC.26.12.2", 10104, 2.0, 2.0, 0.0, "Frontend", "2026-12-28 10:05", "", "2026-12-29 09:42", "2026-12-28", "2026-12-29 09:42", "", "", "2026-12-29 09:42", "", "", ""],
@@ -346,7 +346,7 @@
       ["2026-12-24", "VFC.26.12.2", 409.5, 297.67, 155.5, 24, 3],
       ["2026-12-28", "VFC.26.12.2", 401.5, 317.67, 127.5, 24, 4],
       ["2026-12-29", "VFC.26.12.2", 419.5, 362.67, 103, 24, 5],
-      ["2026-12-30", "VFC.26.12.2", 532.5, 394.17, 189.5, 24, 6]
+      ["2026-12-30", "VFC.26.12.2", 532.5, 399.17, 183.5, 24, 6]
     ],
     "Config": [
       ["Parâmetro", "Valor", "Observação"],
