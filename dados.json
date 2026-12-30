@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-30T15:14:46-03:00",
+  "atualizado_em": "2026-12-30T15:22:48-03:00",
   "origem": "Azure DevOps (Produto Fiscal Brasil)",
   "nao_atualizados": [],
   "impedidos_desde": {"9568": "2026-12-22", "9631": "2026-12-30", "10008": "2026-12-24", "10012": "2026-12-17", "10020": "2026-12-17", "10107": "2026-12-29", "10321": "2026-12-22"},
@@ -405,14 +405,9 @@
     "Fluxo": [
       ["ID", "Última Movimentação", "Tipo da Movimentação", "Impedido Desde", "Impedimento Retirado Em", "Motivo", "Comentário no Impedimento", "Cita Pessoa", "Cita Data", "Triagem LT Em", "Escalado Head Em", "Revisor", "Leitura"],
       [9568, "2026-12-22 17:37", "Mudança de horas", "2026-12-22 17:37", "", "", "Sim", "Sim", "Não", "", "", "Leonardo Sepulveda", "OK"],
-      [9631, "2026-12-04 16:56", "Mudança de horas", "2026-12-30 10:56", "", "", "Sim", "Sim", "Não", "", "", "", "OK"],
       [9815, "2026-12-07 10:09", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
       [9821, "2026-12-16 09:46", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
       [9823, "2026-12-17 10:16", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
-      [10008, "2026-12-01 14:52", "Criação", "2026-12-23 15:22", "", "", "Sim", "Não", "Não", "", "", "", "OK"],
-      [10012, "2026-12-17 08:03", "Mudança de estado", "2026-12-17 08:02", "", "Aguardando Back", "Não", "Não", "Não", "", "", "", "OK"],
-      [10020, "2026-12-17 08:03", "Mudança de estado", "2026-12-17 08:04", "", "Aguardando Back", "Não", "Não", "Não", "", "", "", "OK"],
-      [10107, "2026-12-29 12:06", "Mudança de horas", "2026-12-29 12:08", "", "", "Sim", "Sim", "Não", "", "", "", "OK"],
       [10188, "2026-12-22 18:42", "Mudança de horas", "", "2026-12-30 09:46", "", "Não", "Não", "Não", "", "", "Leonardo Sepulveda", "OK"],
       [10321, "2026-12-22 17:38", "Mudança de horas", "2026-12-22 17:37", "", "", "Sim", "Não", "Não", "", "", "Leonardo Sepulveda", "OK"],
       [10325, "2026-12-29 18:31", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
