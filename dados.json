@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-30T16:14:45-03:00",
+  "atualizado_em": "2026-12-30T17:14:46-03:00",
   "origem": "Azure DevOps (Produto Fiscal Brasil)",
   "nao_atualizados": [],
   "impedidos_desde": {"8627": "2026-12-30", "9568": "2026-12-22", "9631": "2026-12-30", "10008": "2026-12-24", "10012": "2026-12-17", "10020": "2026-12-17", "10107": "2026-12-29", "10321": "2026-12-22"},
@@ -172,6 +172,7 @@
       [10080, "Deploy PRD // FT 9002 Reforma Tributária - Apuração Assistida - CBS Versão 2", "User Story", "Aguardando Aprovação PRD", "Bruna Furtado", "Produto Fiscal Brasil", "VFC.26.12.2", 9002, "", "", "", "", "2026-12-04 14:14", "2026-12-04 14:15", "", "2026-12-08", "2026-12-21 14:53", "", "Disponível em Produção", "2026-12-04 15:57", 80205044.0, "VFC.26.12.1", ""],
       [10085, "Deploy PRD // FT 8986 Planos Referencias // Mudança da Tabela Dinâmica e Parte A/B", "User Story", "Aguardando Aprovação PRD", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 8986, "", "", "", "", "2026-12-04 15:54", "2026-12-04 15:54", "", "2026-12-22", "2026-12-21 14:53", "", "Disponível em Produção", "2026-12-04 15:54", 80073597.0, "", ""],
       [10086, "Teste QA // FT 8331 Account Service | Retenções em Lançamentos Contábeis", "User Story", "Em Desenvolvimento", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 8331, "", "", "", "", "2026-12-04 16:00", "2026-12-04 16:00", "", "2026-12-08", "2026-12-21 14:49", "", "Validação em TEST", "2026-12-07 17:11", 27337509.0, "VFC.26.12.1", ""],
+      [10088, "Deploy PRD // FT 9539 Evolução_Monitor de Documentos: Edição de impostos e retidos todos os modelos", "User Story", "Concluído", "Bruna Furtado", "Produto Fiscal Brasil", "VFC.26.12.2", 9539, "", "", "", "", "2026-12-04 16:12", "2026-12-04 16:13", "2026-12-30 11:00", "2026-12-22", "2026-12-30 16:47", "", "Disponível em Produção", "2026-12-30 11:00", 80467925.0, "", ""],
       [10090, "Deploy PRD // FT 9179 ECF_Uso de Saldo Parcial e reflexo no registro M312", "User Story", "Aguardando Aprovação PRD", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 9179, "", "", "", "", "2026-12-04 16:21", "2026-12-04 16:21", "", "2026-12-22", "2026-12-21 14:53", "", "Disponível em Produção", "2026-12-07 13:22", 80117413.0, "", ""],
       [10094, "Teste QA // FT 9531 Obrigações Municipais_Município de Petrolina", "User Story", "Concluído", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 9531, "", "", "", "", "2026-12-04 16:32", "2026-12-04 16:32", "2026-12-30 09:36", "2026-12-08", "2026-12-30 09:36", "", "Validação em TEST", "2026-12-30 09:36", 27334895.0, "VFC.26.12.1", ""],
       [10095, "Deploy PRD // FT 9531 Obrigações Municipais_Município de Petrolina", "User Story", "Aguardando Aprovação PRD", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 9531, "", "", "", "", "2026-12-04 16:33", "2026-12-07 13:22", "", "2026-12-22", "2026-12-21 14:54", "", "Disponível em Produção", "2026-12-07 13:22", 80511737.0, "", ""],
@@ -280,7 +281,7 @@
       [10479, "[TEST] Senha da credencial DESET não é exibida em texto aberto ao clicar no ícone do olho (RN06)", "Bug", "Concluído", "Ismael Patrick", "Produto Fiscal Brasil", "VFC.26.12.2", 10094, 0.0, 0.0, 0.0, "Frontend", "2026-12-23 15:41", "", "2026-12-28 09:32", "2026-12-23", "2026-12-28 14:17", "", "", "2026-12-28 09:32", "", "", ""],
       [10480, "[TEST] Erro \"Server failed\" ao incluir credencial com Utilização IBS/CBS (CA16)", "Bug", "Concluído", "Ismael Patrick", "Produto Fiscal Brasil", "VFC.26.12.2", 10094, 0.0, 0.0, 0.0, "Frontend", "2026-12-23 16:04", "", "2026-12-28 09:32", "2026-12-23", "2026-12-28 14:37", "", "", "2026-12-28 09:32", "", "", ""],
       [10481, "[TEST] Título da tela de inclusão permanece como \"Incluir Chave da Receita Federal\" (RN03)", "Bug", "Concluído", "Ismael Patrick", "Produto Fiscal Brasil", "VFC.26.12.2", 10094, 0.0, 0.0, 0.0, "Frontend", "2026-12-23 16:06", "", "2026-12-28 09:32", "2026-12-23", "2026-12-28 14:33", "", "", "2026-12-28 09:32", "", "", ""],
-      [10482, "Obrigações Municipais // Município Salvador - Migração", "User Story", "Em Desenvolvimento", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10355, "", "", "", "", "2026-12-23 16:41", "2026-12-23 16:42", "", "2026-12-23", "2026-12-29 14:11", "", "", "2026-12-29 14:11", "", "", ""],
+      [10482, "Obrigações Municipais // Município Salvador - Migração", "User Story", "Em Desenvolvimento", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10355, "", "", "", "", "2026-12-23 16:41", "2026-12-23 16:42", "", "2026-12-23", "2026-12-30 16:48", "", "Entrega Técnica TEST", "2026-12-29 14:11", "", "", ""],
       [10483, "[BACK] Apuração e reapuração de NFTS de Salvador", "Task", "Concluído", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10482, 4.0, 4.0, 0.0, "Backend", "2026-12-23 16:55", "2026-12-23 17:06", "2026-12-29 16:57", "2026-12-23", "2026-12-29 16:57", "", "", "2026-12-29 16:57", "", "", ""],
       [10484, "[BACK] Consulta de documentos apurados de Salvador", "Task", "Concluído", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10482, 1.0, 1.0, 0.0, "Backend", "2026-12-23 16:55", "2026-12-28 09:51", "2026-12-29 16:57", "2026-12-23", "2026-12-29 16:57", "", "", "2026-12-29 16:57", "", "", ""],
       [10485, "[BACK] Transmissão de NFTS de Salvador", "Task", "Concluído", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10482, 6.0, 6.0, 0.0, "Backend", "2026-12-23 16:55", "2026-12-28 14:20", "2026-12-29 16:57", "2026-12-23", "2026-12-29 16:57", "", "", "2026-12-29 16:57", "", "", ""],
@@ -326,7 +327,7 @@
       ["2026-12-24", "VFC.26.12.2", 409.5, 297.67, 155.5, 24, 3],
       ["2026-12-28", "VFC.26.12.2", 401.5, 317.67, 127.5, 24, 4],
       ["2026-12-29", "VFC.26.12.2", 419.5, 362.67, 103, 24, 5],
-      ["2026-12-30", "VFC.26.12.2", 421.5, 417.67, 57, 24, 9]
+      ["2026-12-30", "VFC.26.12.2", 421.5, 417.67, 57, 25, 10]
     ],
     "Config": [
       ["Parâmetro", "Valor", "Observação"],
