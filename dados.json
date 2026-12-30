@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-30T14:14:45-03:00",
+  "atualizado_em": "2026-12-30T14:31:51-03:00",
   "origem": "Azure DevOps (Produto Fiscal Brasil)",
   "nao_atualizados": [],
   "impedidos_desde": {"9568": "2026-12-22", "9631": "2026-12-30", "10008": "2026-12-24", "10012": "2026-12-17", "10020": "2026-12-17", "10107": "2026-12-29", "10321": "2026-12-22"},
@@ -165,7 +165,7 @@
       [9985, "[BACK] Deploy DeRE mensal em homologação", "Task", "Concluído", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10105, 3.0, 3.0, 0.0, "Backend", "2026-11-30 17:10", "2026-12-23 17:39", "2026-12-23 18:09", "2026-12-22", "2026-12-23 18:09", "", "", "2026-12-23 18:09", 666666667.0, "", ""],
       [10008, "[FRONT] Disponibilização do manual de usuário", "Task", "To do", "Douglas Silva", "Produto Fiscal Brasil", "VFC.26.12.2", 10437, 1.0, "", 1.0, "Frontend", "2026-12-01 14:52", "", "", "2026-12-22", "2026-12-23 15:22", "", "", "2026-12-01 14:52", 1999910559.0, "", ""],
       [10009, "[FRONT] Disponibilização do manual de usuário", "Task", "Concluído", "Ismael Patrick", "Produto Fiscal Brasil", "VFC.26.12.2", 10104, 1.0, 1.0, 0.0, "Frontend", "2026-12-01 15:09", "2026-12-23 11:06", "2026-12-23 13:46", "2026-12-22", "2026-12-23 13:46", "", "", "2026-12-23 13:46", 1000000000.0, "", ""],
-      [10011, "EF 8617 - Obrigações Municipais // Município de Santana Parnaíba - SP", "User Story", "Em Desenvolvimento", "Bruna Furtado", "Produto Fiscal Brasil", "VFC.26.12.2", 9880, "", "", "", "", "2026-12-01 17:32", "2026-12-07 14:15", "", "2026-12-08", "2026-12-21 14:56", "", "Entrega Técnica TEST", "2026-12-07 17:25", 46808810.0, "VFC.26.12.1", ""],
+      [10011, "EF 8617 - Obrigações Municipais // Município de Santana Parnaíba - SP", "User Story", "Em Desenvolvimento", "Bruna Furtado", "Produto Fiscal Brasil", "VFC.26.12.2", 9880, "", "", "", "", "2026-12-01 17:32", "2026-12-07 14:15", "", "2026-12-08", "2026-12-30 14:22", "", "Entrega Técnica TEST", "2026-12-07 17:25", 39133313.0, "VFC.26.12.1", ""],
       [10012, "[Front] Integração com APIs", "Task", "To do", "Douglas Silva", "Produto Fiscal Brasil", "VFC.26.12.2", 10011, 4.0, "", 4.0, "Frontend", "2026-12-01 17:33", "", "", "2026-12-08", "2026-12-18 12:28", "", "", "2026-12-17 08:03", "", "VFC.26.12.1", ""],
       [10020, "[Front] Testes e validação", "Task", "To do", "Douglas Silva", "Produto Fiscal Brasil", "VFC.26.12.2", 10011, 6.0, "", 6.0, "Frontend", "2026-12-01 17:34", "", "", "2026-12-08", "2026-12-18 12:28", "", "", "2026-12-17 08:03", "", "VFC.26.12.1", ""],
       [10080, "Deploy PRD // FT 9002 Reforma Tributária - Apuração Assistida - CBS Versão 2", "User Story", "Aguardando Aprovação PRD", "Bruna Furtado", "Produto Fiscal Brasil", "VFC.26.12.2", 9002, "", "", "", "", "2026-12-04 14:14", "2026-12-04 14:15", "", "2026-12-08", "2026-12-21 14:53", "", "Disponível em Produção", "2026-12-04 15:57", 80205044.0, "VFC.26.12.1", ""],
@@ -265,7 +265,7 @@
       [10416, "Validação da interação de usuário TEST - US 10412", "Task", "Concluído", "Higor Almeida", "Produto Fiscal Brasil", "VFC.26.12.2", 10412, 4.0, 1.0, 0.0, "QA", "2026-12-18 15:50", "2026-12-23 14:36", "2026-12-23 14:37", "2026-12-22", "2026-12-29 08:06", "", "", "2026-12-23 14:37", "", "", ""],
       [10418, "[Front] Layout", "Task", "Concluído", "Douglas Silva", "Produto Fiscal Brasil", "VFC.26.12.2", 10324, 12.0, 12.0, 0.0, "Frontend", "2026-12-19 07:52", "", "2026-12-19 07:52", "2026-12-22", "2026-12-20 10:35", "", "", "2026-12-19 07:52", "", "", ""],
       [10437, "Teste QA // FT 9773 Reforma Tributária - Apuração Assistida - CBS Versão 3", "User Story", "Em Desenvolvimento", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 9773, "", "", "", "", "2026-12-21 07:20", "2026-12-21 11:23", "", "2026-12-22", "2026-12-21 15:13", "", "Disponível em Homologação", "2026-12-21 15:13", 27336856.0, "", ""],
-      [10438, "[QA] Validação FT 9773", "Task", "Em Andamento", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10437, 6.0, 1.5, 4.5, "QA", "2026-12-21 07:21", "2026-12-30 09:41", "", "2026-12-22", "2026-12-30 13:48", "", "", "2026-12-30 09:41", 1999865839.0, "", ""],
+      [10438, "[QA] Validação FT 9773", "Task", "Em Andamento", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10437, 6.0, 1.5, 4.5, "QA", "2026-12-21 07:21", "2026-12-30 09:41", "", "2026-12-22", "2026-12-30 14:22", "", "", "2026-12-30 09:41", 1999865839.0, "", ""],
       [10442, "[TEST] Carga de Arquivo rejeita o campo data", "Bug", "Concluído", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10104, 3.0, 3.0, 0.0, "Backend", "2026-12-22 10:22", "", "2026-12-22 16:00", "2026-12-22", "2026-12-22 16:00", "", "", "2026-12-22 16:00", "", "", ""],
       [10443, "[TEST] Erro ao gerar apuração", "Bug", "Concluído", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10104, 3.0, 3.0, 0.0, "Backend", "2026-12-22 10:33", "2026-12-22 16:00", "2026-12-22 16:03", "2026-12-22", "2026-12-22 16:03", "", "", "2026-12-22 16:03", "", "", ""],
       [10444, "Atualizar modelo do excel de carga", "Task", "Concluído", "Douglas Silva", "Produto Fiscal Brasil", "VFC.26.12.2", 10104, 1.0, 1.0, 0.0, "Frontend", "2026-12-22 10:34", "", "2026-12-22 16:14", "2026-12-22", "2026-12-22 17:10", "", "", "2026-12-22 16:14", "", "", ""],
@@ -297,7 +297,7 @@
       [10508, "[QA] Elaboração de Manual", "Task", "Concluído", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10094, 2.0, 1.5, 0.5, "QA", "2026-12-29 14:08", "2026-12-29 14:09", "2026-12-30 09:36", "2026-12-29", "2026-12-30 09:36", "", "", "2026-12-30 09:36", "", "", ""],
       [10512, "[HOM] Ausência da coluna \"Tributo\" na grade da aba Créditos", "Bug", "Removed", "Douglas Silva", "Produto Fiscal Brasil", "VFC.26.12.2", 10437, 2.0, 0.0, 2.0, "Frontend", "2026-12-29 16:31", "", "", "2026-12-29", "2026-12-29 16:35", "", "", "2026-12-29 16:35", "", "", ""],
       [10513, "[HOM] Coluna de status exibida com o rótulo \"Diferença\" fixada à esquerda na aba Créditos", "Bug", "Removed", "Douglas Silva", "Produto Fiscal Brasil", "VFC.26.12.2", 10437, 2.0, 0.0, 2.0, "Frontend", "2026-12-29 16:33", "", "", "2026-12-29", "2026-12-29 16:36", "", "", "2026-12-29 16:36", "", "", ""],
-      [10515, "[HOM] Exportação de relatório não é concluída após clicar em \"Solicitar Download\"", "Bug", "Concluído", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10437, 2.0, 2.0, 0.0, "Backend", "2026-12-29 17:56", "2026-12-29 18:32", "2026-12-30 09:36", "2026-12-29", "2026-12-30 09:36", "", "", "2026-12-30 09:36", "", "", ""],
+      [10515, "[HOM] Exportação de relatório não é concluída após clicar em \"Solicitar Download\"", "Bug", "Concluído", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10437, 2.0, 2.0, 0.0, "Backend", "2026-12-29 17:56", "2026-12-29 18:32", "2026-12-30 09:36", "2026-12-29", "2026-12-30 14:22", "", "", "2026-12-30 09:36", "", "", ""],
       [10523, "[BACK] R-4080: Verificações em DEV: limite de corpo e pedido do ingress + Defeito da inclusão manual", "Task", "To do", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 2.0, "", 2.0, "Backend", "2026-12-30 02:01", "", "", "2026-12-30", "2026-12-30 02:01", "", "", "2026-12-30 02:01", "", "", ""],
       [10524, "[BACK] R-4080: Naturezas com vigência e 20011 + Migrations da import-data e do r4080-header", "Task", "To do", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 6.0, "", 6.0, "Backend", "2026-12-30 02:01", "", "", "2026-12-30", "2026-12-30 02:01", "", "", "2026-12-30 02:01", "", "", ""],
       [10525, "[BACK] R-4080: Catálogo de mensagens e limites + Leitura de CNPJ", "Task", "To do", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 4.0, "", 4.0, "Backend", "2026-12-30 02:01", "", "", "2026-12-30", "2026-12-30 02:01", "", "", "2026-12-30 02:01", "", "", ""],
@@ -401,6 +401,33 @@
     "Alertas_Status": [
       ["Chave", "Status", "Observação", "Responsável", "Data"],
       ["R4|(sem responsável)", "aberto", "", "", "2026-10-23"]
+    ],
+    "Fluxo": [
+      ["ID", "Última Movimentação", "Tipo da Movimentação", "Impedido Desde", "Impedimento Retirado Em", "Motivo", "Comentário no Impedimento", "Cita Pessoa", "Cita Data", "Triagem LT Em", "Escalado Head Em", "Revisor", "Leitura"],
+      [9568, "2026-12-22 17:37", "Mudança de horas", "2026-12-22 17:37", "", "", "Sim", "Sim", "Não", "", "", "Leonardo Sepulveda", "OK"],
+      [9631, "2026-12-04 16:56", "Mudança de horas", "2026-12-30 10:56", "", "", "Sim", "Sim", "Não", "", "", "", "OK"],
+      [9815, "2026-12-07 10:09", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [9821, "2026-12-16 09:46", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [9823, "2026-12-17 10:16", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [10008, "2026-12-01 14:52", "Criação", "2026-12-23 15:22", "", "", "Sim", "Não", "Não", "", "", "", "OK"],
+      [10012, "2026-12-17 08:03", "Mudança de estado", "2026-12-17 08:02", "", "Aguardando Back", "Não", "Não", "Não", "", "", "", "OK"],
+      [10020, "2026-12-17 08:03", "Mudança de estado", "2026-12-17 08:04", "", "Aguardando Back", "Não", "Não", "Não", "", "", "", "OK"],
+      [10107, "2026-12-29 12:06", "Mudança de horas", "2026-12-29 12:08", "", "", "Sim", "Sim", "Não", "", "", "", "OK"],
+      [10188, "2026-12-22 18:42", "Mudança de horas", "", "2026-12-30 09:46", "", "Não", "Não", "Não", "", "", "Leonardo Sepulveda", "OK"],
+      [10321, "2026-12-22 17:38", "Mudança de horas", "2026-12-22 17:37", "", "", "Sim", "Não", "Não", "", "", "Leonardo Sepulveda", "OK"],
+      [10325, "2026-12-29 18:31", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [10326, "2026-12-29 18:31", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [10327, "2026-12-29 18:31", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [10328, "2026-12-29 18:31", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [10329, "2026-12-29 18:31", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [10330, "2026-12-29 18:32", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [10358, "2026-12-30 09:04", "Mudança de horas", "", "2026-12-30 09:02", "Aguardando Back", "Não", "Não", "Não", "", "", "", "OK"],
+      [10385, "2026-12-30 09:50", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [10391, "2026-12-29 09:27", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [10393, "2026-12-29 09:27", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [10395, "2026-12-29 09:27", "Mudança de horas", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [10438, "2026-12-30 13:48", "Mudança de horas", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
+      [10488, "2026-12-30 13:26", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"]
     ]
   }
 }
