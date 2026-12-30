@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-30T14:31:51-03:00",
+  "atualizado_em": "2026-12-30T15:14:46-03:00",
   "origem": "Azure DevOps (Produto Fiscal Brasil)",
   "nao_atualizados": [],
   "impedidos_desde": {"9568": "2026-12-22", "9631": "2026-12-30", "10008": "2026-12-24", "10012": "2026-12-17", "10020": "2026-12-17", "10107": "2026-12-29", "10321": "2026-12-22"},
@@ -16,16 +16,16 @@
       ["Total de Dias", 5, "Duração total da sprint em dias úteis/corridos"],
       ["Impedimentos (qtd.)", 7, "Total de impedimentos ativos"],
       ["A Fazer (qtd.)", 47, "Itens no status To Do"],
-      ["Em Andamento (qtd.)", 19, "Itens em progresso"],
-      ["Concluído (qtd.)", 93, "Itens finalizados na sprint"],
-      ["Horas Trabalhadas", 403.67, "Horas apontadas até o momento"],
+      ["Em Andamento (qtd.)", 18, "Itens em progresso"],
+      ["Concluído (qtd.)", 94, "Itens finalizados na sprint"],
+      ["Horas Trabalhadas", 410.67, "Horas apontadas até o momento"],
       ["Horas Planejadas", 364.5, "Capacidade planejada da sprint"],
       ["% Tempo Decorrido", "100,0%", "Calculado automaticamente"],
       ["Total de Itens", 159, "Soma automática"],
       ["% A Fazer", "29,6%", "Calculado automaticamente"],
-      ["% Em Andamento", "11,9%", "Calculado automaticamente"],
-      ["% Concluído", "58,5%", "Calculado automaticamente"],
-      ["% Horas Utilizadas", "110,7%", "Calculado automaticamente"]
+      ["% Em Andamento", "11,3%", "Calculado automaticamente"],
+      ["% Concluído", "59,1%", "Calculado automaticamente"],
+      ["% Horas Utilizadas", "112,7%", "Calculado automaticamente"]
     ],
     "Impedimentos": [
       ["Nome do Impedimento", "Item / Contexto Relacionado", "Dias Bloqueado"],
@@ -43,7 +43,7 @@
       ["D2", 273.4, 141.5, -131.9],
       ["D3", 182.3, 127.5, -54.8],
       ["D4", 91.1, 103, 11.9],
-      ["D5", 0.0, 183, 183]
+      ["D5", 0.0, 177, 177]
     ],
     "Velocity": [
       ["Sprint", "Planejado", "Concluído", "Concluído c/ Atraso", "Incompleto", "Total Entregue", "% Entrega"],
@@ -52,7 +52,7 @@
       ["VFC.26.11.1", 581, 466, 0, 50, 516, "89%"],
       ["VFC.26.11.2", 305.5, 324.8, 0, 6, 330.8, "108%"],
       ["VFC.26.12.1", 564, 602.25, 0, 56, 658.25, "117%"],
-      ["VFC.26.12.2", 364.5, 403.67, 0, 11.5, 415.17, "114%"]
+      ["VFC.26.12.2", 364.5, 410.67, 0, 7, 417.67, "115%"]
     ],
     "CycleTime": [
       ["Sprint", "Cycle Time (dias)"],
@@ -225,7 +225,7 @@
       [10332, "[BACK] Processamento e auditoria dos retornos dos JOBs", "Task", "To do", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10324, 1.5, "", 1.5, "Backend", "2026-12-16 19:53", "", "", "2026-12-22", "2026-12-16 19:55", "", "", "2026-12-16 19:53", "", "", ""],
       [10333, "[BACK] Filtros e paginação da consulta de Pagamentos", "Task", "To do", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10324, 3.0, "", 3.0, "Backend", "2026-12-16 19:53", "", "", "2026-12-22", "2026-12-16 19:55", "", "", "2026-12-16 19:53", "", "", ""],
       [10334, "[BACK] Mensagens da apuração em português", "Task", "To do", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10324, 1.5, "", 1.5, "Backend", "2026-12-16 19:53", "", "", "2026-12-22", "2026-12-16 19:55", "", "", "2026-12-16 19:53", "", "", ""],
-      [10353, "[BACK] Terminar de integrar com a parte da Arquitetura (Credenciais) e adicionar tabela de/para TipoDocumento", "Task", "To do", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10011, 2.0, "", 2.0, "Backend", "2026-12-18 08:58", "", "", "2026-12-22", "2026-12-30 09:46", "", "", "2026-12-18 08:58", "", "", ""],
+      [10353, "[BACK] Terminar de integrar com a parte da Arquitetura (Credenciais) e adicionar tabela de/para TipoDocumento", "Task", "To do", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10011, 2.0, 3.0, 0.0, "Backend", "2026-12-18 08:58", "", "", "2026-12-22", "2026-12-30 14:42", "", "", "2026-12-18 08:58", "", "", ""],
       [10358, "[Front] Validar integração", "Task", "Em Andamento", "Ismael Patrick", "Produto Fiscal Brasil", "VFC.26.12.2", 10324, 8.0, 2.0, 6.0, "Frontend", "2026-12-18 11:00", "2026-12-30 09:02", "", "2026-12-22", "2026-12-30 09:04", "", "", "2026-12-30 09:02", "", "", ""],
       [10359, "Entendimento, elaboração da DT e criação das tarefas + estimativas - EF 10356 DeRe // Eventos Mensais - complemento D1199_Versão 1.4.0", "User Story", "Concluído", "Andreza Roberta", "Produto Fiscal Brasil", "VFC.26.12.2", 10356, "", "", "", "", "2026-12-18 11:14", "2026-12-18 12:21", "2026-12-28 09:09", "2026-12-22", "2026-12-28 09:09", "", "Refinamento", "2026-12-28 09:09", 27313987.0, "", ""],
       [10362, "Entendimento para refinamento funcional", "Task", "Concluído", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10359, 2.0, 2.0, 0.0, "Backend", "2026-12-18 11:30", "2026-12-22 09:28", "2026-12-22 18:24", "2026-12-22", "2026-12-22 18:24", "", "", "2026-12-22 18:24", 400000000.0, "", ""],
@@ -265,7 +265,7 @@
       [10416, "Validação da interação de usuário TEST - US 10412", "Task", "Concluído", "Higor Almeida", "Produto Fiscal Brasil", "VFC.26.12.2", 10412, 4.0, 1.0, 0.0, "QA", "2026-12-18 15:50", "2026-12-23 14:36", "2026-12-23 14:37", "2026-12-22", "2026-12-29 08:06", "", "", "2026-12-23 14:37", "", "", ""],
       [10418, "[Front] Layout", "Task", "Concluído", "Douglas Silva", "Produto Fiscal Brasil", "VFC.26.12.2", 10324, 12.0, 12.0, 0.0, "Frontend", "2026-12-19 07:52", "", "2026-12-19 07:52", "2026-12-22", "2026-12-20 10:35", "", "", "2026-12-19 07:52", "", "", ""],
       [10437, "Teste QA // FT 9773 Reforma Tributária - Apuração Assistida - CBS Versão 3", "User Story", "Em Desenvolvimento", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 9773, "", "", "", "", "2026-12-21 07:20", "2026-12-21 11:23", "", "2026-12-22", "2026-12-21 15:13", "", "Disponível em Homologação", "2026-12-21 15:13", 27336856.0, "", ""],
-      [10438, "[QA] Validação FT 9773", "Task", "Em Andamento", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10437, 6.0, 1.5, 4.5, "QA", "2026-12-21 07:21", "2026-12-30 09:41", "", "2026-12-22", "2026-12-30 14:22", "", "", "2026-12-30 09:41", 1999865839.0, "", ""],
+      [10438, "[QA] Validação FT 9773", "Task", "Concluído", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10437, 6.0, 5.5, 0.5, "QA", "2026-12-21 07:21", "2026-12-30 09:41", "2026-12-30 14:46", "2026-12-22", "2026-12-30 14:46", "", "", "2026-12-30 14:46", 1999865839.0, "", ""],
       [10442, "[TEST] Carga de Arquivo rejeita o campo data", "Bug", "Concluído", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10104, 3.0, 3.0, 0.0, "Backend", "2026-12-22 10:22", "", "2026-12-22 16:00", "2026-12-22", "2026-12-22 16:00", "", "", "2026-12-22 16:00", "", "", ""],
       [10443, "[TEST] Erro ao gerar apuração", "Bug", "Concluído", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10104, 3.0, 3.0, 0.0, "Backend", "2026-12-22 10:33", "2026-12-22 16:00", "2026-12-22 16:03", "2026-12-22", "2026-12-22 16:03", "", "", "2026-12-22 16:03", "", "", ""],
       [10444, "Atualizar modelo do excel de carga", "Task", "Concluído", "Douglas Silva", "Produto Fiscal Brasil", "VFC.26.12.2", 10104, 1.0, 1.0, 0.0, "Frontend", "2026-12-22 10:34", "", "2026-12-22 16:14", "2026-12-22", "2026-12-22 17:10", "", "", "2026-12-22 16:14", "", "", ""],
@@ -347,7 +347,7 @@
       ["2026-12-24", "VFC.26.12.2", 409.5, 297.67, 155.5, 24, 3],
       ["2026-12-28", "VFC.26.12.2", 401.5, 317.67, 127.5, 24, 4],
       ["2026-12-29", "VFC.26.12.2", 419.5, 362.67, 103, 24, 5],
-      ["2026-12-30", "VFC.26.12.2", 533.5, 403.67, 183, 24, 7]
+      ["2026-12-30", "VFC.26.12.2", 533.5, 410.67, 177, 24, 7]
     ],
     "Config": [
       ["Parâmetro", "Valor", "Observação"],
@@ -426,7 +426,6 @@
       [10391, "2026-12-29 09:27", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
       [10393, "2026-12-29 09:27", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
       [10395, "2026-12-29 09:27", "Mudança de horas", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
-      [10438, "2026-12-30 13:48", "Mudança de horas", "", "", "", "Não", "Não", "Não", "", "", "", "OK"],
       [10488, "2026-12-30 13:26", "Mudança de estado", "", "", "", "Não", "Não", "Não", "", "", "", "OK"]
     ]
   }
