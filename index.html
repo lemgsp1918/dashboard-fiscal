@@ -2699,15 +2699,13 @@ C.decidir = (it, f, ctx) => {
   const cfg = ctx.cfg, n = d => `${d} dia${d === 1 ? '' : 's'} ${d === 1 ? 'útil' : 'úteis'}`;
   const out = { item: it, f, fila: null, dias: null, impedido: !!f.imp, falta: [], quem: '', etapa: '', porque: '', avisos: [] };
   const st = C.norm(it.state), semHoras = !it.rem;
-  if (ctx.status.get(it.id) === 'done') return out;
+  if (ctx.status.get(it.id) !== 'doing') return out; // só entra Task com o desenvolvimento iniciado
   if (out.impedido) out.quem = 'Quem resolve o impedimento';
   else if (semHoras && st.indexOf('revis') === 0) out.quem = f.revisor ? 'Quem revisa: ' + f.revisor : 'Quem revisa';
   else if (semHoras && st.indexOf('em test') === 0) out.quem = 'Quem testa';
   else out.quem = it.owner || 'Sem responsável';
-  // parada conta da última mudança de estado ou horas; em "To do" impedida, de quando o impedimento foi marcado
-  const todo = ctx.status.get(it.id) === 'todo';
-  const base = todo && f.imp > f.mov ? f.imp : f.mov;
-  out.base = base; out.baseTipo = base === f.mov ? f.movTipo : 'Impedimento marcado';
+  const base = f.mov; // última mudança de estado ou de horas
+  out.base = base; out.baseTipo = f.movTipo;
   const d0 = C.date(base);
   if ((f.leitura && f.leitura !== 'OK') || !d0) { out.fila = 'nc'; out.etapa = 'Sem evidência suficiente'; out.porque = f.leitura && f.leitura !== 'OK' ? f.leitura + '.' : 'O histórico não trouxe uma data de movimentação.'; return out; }
   const hol = cfg._holSet, dias = C.bdays(d0, ctx.ref, hol);
@@ -2741,7 +2739,7 @@ C.decidir = (it, f, ctx) => {
 C.decisao = (ctx, sprint) => {
   const all = (ctx.fluxo || []).map(f => ({ f, it: ctx.byId.get(f.id) })).filter(x => x.it && (!sprint || x.it.sprint === sprint)).map(x => C.decidir(x.it, x.f, ctx));
   const filas = {}; C.FILAS.forEach(q => { filas[q[0]] = all.filter(x => x.fila === q[0]).sort((a, b) => (b.dias || 0) - (a.dias || 0) || C.natCmp(a.item.id, b.item.id)); });
-  return { filas, total: all.length, prazo: all.filter(x => !x.fila && ctx.status.get(x.item.id) !== 'done').length };
+  return { filas, total: all.length, prazo: all.filter(x => !x.fila && ctx.status.get(x.item.id) === 'doing').length };
 };
 
 C.itemUrl = (ctx, it) => it.link || (ctx.cfg.baseUrl ? ctx.cfg.baseUrl.replace(/\/$/, '') + '/' + it.id : '');
@@ -3548,7 +3546,7 @@ function vDecisao(body) {
   body.innerHTML = `<div class="afi-kpis">${C.FILAS.map(q => `<button type="button" class="kpi dec-k ${F.fila === q[0] ? 'on' : ''}" data-fila="${q[0]}" aria-pressed="${F.fila === q[0]}"><span class="kpi-label">${q[1]}</span><span class="kpi-value">${R.filas[q[0]].length}</span></button>`).join('')}</div>
   <div class="afi-banner"><span><b>Avanço</b> é mudança de estado ou de horas. Comentário e troca de Sprint não contam. Prazos em dias úteis, sem feriados e folgas do time. Outras ${R.prazo} Tasks em andamento estão dentro do prazo.</span></div>
   ${vis.map(tabela).join('')}
-  <details class="afi-d"><summary>Como o fluxo funciona</summary><div class="card" style="margin-top:8px"><ol class="dec-ol"><li><b>${cfg.triDays} dias úteis sem avanço:</b> a Task vai para a triagem do Líder Técnico. Se o impedimento estiver completo, fica em acompanhamento.</li><li><b>Impedimento completo</b> tem uma tag que começa com "Aguardando" ou "Motivo" e um comentário que cita uma pessoa e uma data, feito desde o dia em que foi marcado.</li><li><b>Impedimento completo e ${cfg.triDays + cfg.headDays} dias úteis sem avanço:</b> o Líder Técnico confirma o plano.</li><li><b>Mais ${cfg.headDays} dias úteis após a triagem, sem avanço:</b> a Task vai para o Head. Nenhuma chega ao Head sem triagem.</li><li><b>Quando a Task avança,</b> ela sai da fila sozinha e a contagem recomeça.</li></ol><p class="afi-note">Task impedida em "To do" conta a partir do dia em que o impedimento foi marcado. A decisão é registrada no card do Azure DevOps e aparece aqui na leitura seguinte.</p></div></details>`;
+  <details class="afi-d"><summary>Como o fluxo funciona</summary><div class="card" style="margin-top:8px"><ol class="dec-ol"><li><b>${cfg.triDays} dias úteis sem avanço:</b> a Task vai para a triagem do Líder Técnico. Se o impedimento estiver completo, fica em acompanhamento.</li><li><b>Impedimento completo</b> tem uma tag que começa com "Aguardando" ou "Motivo" e um comentário que cita uma pessoa e uma data, feito desde o dia em que foi marcado.</li><li><b>Impedimento completo e ${cfg.triDays + cfg.headDays} dias úteis sem avanço:</b> o Líder Técnico confirma o plano.</li><li><b>Mais ${cfg.headDays} dias úteis após a triagem, sem avanço:</b> a Task vai para o Head. Nenhuma chega ao Head sem triagem.</li><li><b>Quando a Task avança,</b> ela sai da fila sozinha e a contagem recomeça.</li></ol><p class="afi-note">Só entram Tasks e Bugs com o desenvolvimento iniciado. Os que estão em "To do" ficam de fora, mesmo impedidos; esses impedimentos aparecem na aba Sprint. A decisão é registrada no card do Azure DevOps e aparece aqui na leitura seguinte.</p></div></details>`;
   $$('[data-fila]', body).forEach(b => b.onclick = () => { F.fila = F.fila === b.dataset.fila ? '' : b.dataset.fila; vDecisao(body); const n = $(`[data-fila="${b.dataset.fila}"]`, body); if (n) n.focus(); });
   const todas = C.FILAS.flatMap(q => R.filas[q[0]]);
   $$('[data-dec]', body).forEach(b => b.onclick = () => abrirDecisao(todas.find(x => x.item.id === b.dataset.dec), b));

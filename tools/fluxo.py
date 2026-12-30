@@ -17,12 +17,9 @@ HORAS = ("Microsoft.VSTS.Scheduling.CompletedWork", "Microsoft.VSTS.Scheduling.R
 DATA = re.compile(r"(?<![\d/])(0?[1-9]|[12]\d|3[01])/(0?[1-9]|1[0-2])(/\d{2,4})?(?![\d/])")
 
 
-def candidato(tipo, estado, impedido):
-    """Task/Bug em andamento, ou qualquer item aberto com impedimento (inclusive em To do)."""
-    estado = estado.lower()
-    if estado in g.ENCERRADO:
-        return False
-    return impedido or (tipo.lower() in g.TIPOS_TRABALHO and estado in g.ANDAMENTO)
+def candidato(tipo, estado):
+    """Só Task/Bug com o desenvolvimento iniciado. Em "To do" não entra, nem com impedimento (decisão do dono)."""
+    return tipo.lower() in g.TIPOS_TRABALHO and estado.lower() in g.ANDAMENTO
 
 
 def tags(f):
@@ -80,13 +77,16 @@ def revisoes(az, ident):
 
 
 def coletar(az, itens, impedidos, ocultar, avisos):
-    """itens: linhas da seção Itens, sem o cabeçalho. Card sem histórico vai para a fila Não calculável."""
+    """itens: linhas da seção Itens, sem o cabeçalho. Card sem histórico vai para a fila Não calculável.
+
+    impedidos é passado pela rotina, mas não é usado: o impedimento sai do histórico de cada card.
+    """
     def mascarar(t):
         for c in ocultar:
             t = re.sub(re.escape(c), "[cliente]", t, flags=re.I)
         return t
 
-    alvo = [l[0] for l in itens if candidato(l[2], l[3], l[0] in impedidos)]
+    alvo = [l[0] for l in itens if candidato(l[2], l[3])]
     linhas, falhas = [], []
     for i in alvo:
         try:

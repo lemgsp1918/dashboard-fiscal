@@ -68,6 +68,7 @@ Vêm dos vínculos Predecessor/Sucessor do Azure DevOps com ao menos um card na 
 ## Aba Fluxo de decisão (em Análises)
 
 Lê a seção `Fluxo` do `dados.json`, que a atualização de hora em hora monta com o histórico dos cards (`tools/fluxo.py`).
+Só entram Tasks e Bugs com o desenvolvimento iniciado; os que estão em "To do" ficam de fora, mesmo impedidos.
 
 - Prazos, na Config: `Dias até a triagem` e `Dias após a triagem até o Head` (sem valor, 2 e 2 dias úteis).
 - Tags lidas no card: `Triagem LT`, `Escalado Head` e, como motivo do impedimento, as que começam com "Aguardando" ou "Motivo".

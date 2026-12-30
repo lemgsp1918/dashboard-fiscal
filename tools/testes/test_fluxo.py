@@ -52,11 +52,11 @@ class Fluxo(unittest.TestCase):
         self.assertEqual(ler_comentario("fica para 05/01"), (False, True))
 
     def test_candidatos(self):
-        self.assertTrue(candidato("Task", "To do", True))
-        self.assertFalse(candidato("Task", "To do", False))
-        self.assertFalse(candidato("Task", "Concluído", True))
-        self.assertTrue(candidato("Task", "Revisão Técnica", False))
-        self.assertFalse(candidato("User Story", "Em Andamento", False))
+        self.assertFalse(candidato("Task", "To do"))
+        self.assertFalse(candidato("Task", "Concluído"))
+        self.assertTrue(candidato("Task", "Revisão Técnica"))
+        self.assertTrue(candidato("Bug", "Em Andamento"))
+        self.assertFalse(candidato("User Story", "Em Andamento"))
 
     def test_falha_em_um_card_nao_derruba_os_outros(self):
         class Az:
