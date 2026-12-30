@@ -1,9 +1,9 @@
 {
   "versao": 1,
-  "atualizado_em": "2026-12-30T09:14:45-03:00",
+  "atualizado_em": "2026-12-30T10:14:47-03:00",
   "origem": "Azure DevOps (Produto Fiscal Brasil)",
   "nao_atualizados": [],
-  "impedidos_desde": {"9568": "2026-12-22", "10008": "2026-12-24", "10012": "2026-12-17", "10020": "2026-12-17", "10107": "2026-12-29", "10188": "2026-12-18", "10321": "2026-12-22", "10353": "2026-12-18"},
+  "impedidos_desde": {"9568": "2026-12-22", "10008": "2026-12-24", "10012": "2026-12-17", "10020": "2026-12-17", "10107": "2026-12-29", "10321": "2026-12-22"},
   "folgas_time": ["2026-12-24", "2026-12-31"],
   "abas": {
     "Sprint": [
@@ -14,25 +14,23 @@
       ["Data Fim", "2027-01-01", "AAAA-MM-DD"],
       ["Dia Atual", 5, "Dia corrido dentro da sprint"],
       ["Total de Dias", 5, "Duração total da sprint em dias úteis/corridos"],
-      ["Impedimentos (qtd.)", 8, "Total de impedimentos ativos"],
+      ["Impedimentos (qtd.)", 6, "Total de impedimentos ativos"],
       ["A Fazer (qtd.)", 50, "Itens no status To Do"],
-      ["Em Andamento (qtd.)", 22, "Itens em progresso"],
-      ["Concluído (qtd.)", 85, "Itens finalizados na sprint"],
-      ["Horas Trabalhadas", 385.67, "Horas apontadas até o momento"],
+      ["Em Andamento (qtd.)", 19, "Itens em progresso"],
+      ["Concluído (qtd.)", 89, "Itens finalizados na sprint"],
+      ["Horas Trabalhadas", 393.17, "Horas apontadas até o momento"],
       ["Horas Planejadas", 364.5, "Capacidade planejada da sprint"],
       ["% Tempo Decorrido", "100,0%", "Calculado automaticamente"],
-      ["Total de Itens", 157, "Soma automática"],
-      ["% A Fazer", "31,8%", "Calculado automaticamente"],
-      ["% Em Andamento", "14,0%", "Calculado automaticamente"],
-      ["% Concluído", "54,1%", "Calculado automaticamente"],
-      ["% Horas Utilizadas", "105,8%", "Calculado automaticamente"]
+      ["Total de Itens", 158, "Soma automática"],
+      ["% A Fazer", "31,6%", "Calculado automaticamente"],
+      ["% Em Andamento", "12,0%", "Calculado automaticamente"],
+      ["% Concluído", "56,3%", "Calculado automaticamente"],
+      ["% Horas Utilizadas", "107,9%", "Calculado automaticamente"]
     ],
     "Impedimentos": [
       ["Nome do Impedimento", "Item / Contexto Relacionado", "Dias Bloqueado"],
       ["10012", "[Front] Integração com APIs", 13],
       ["10020", "[Front] Testes e validação", 13],
-      ["10188", "Back - Deploy TEST", 12],
-      ["10353", "[BACK] Terminar de integrar com a parte da Arquitetura (Credenciais) e adicionar tabela de/para TipoDocumento", 12],
       ["9568", "Deploy ambiente de Produção - FT 9002", 8],
       ["10321", "Deploy ambiente de Produção - FT 9773", 8],
       ["10008", "[FRONT] Disponibilização do manual de usuário", 6],
@@ -44,7 +42,7 @@
       ["D2", 273.4, 141.5, -131.9],
       ["D3", 182.3, 127.5, -54.8],
       ["D4", 91.1, 103, 11.9],
-      ["D5", 0.0, 196, 196]
+      ["D5", 0.0, 189.5, 189.5]
     ],
     "Velocity": [
       ["Sprint", "Planejado", "Concluído", "Concluído c/ Atraso", "Incompleto", "Total Entregue", "% Entrega"],
@@ -53,7 +51,7 @@
       ["VFC.26.11.1", 581, 466, 0, 50, 516, "89%"],
       ["VFC.26.11.2", 305.5, 324.8, 0, 6, 330.8, "108%"],
       ["VFC.26.12.1", 564, 602.25, 0, 56, 658.25, "117%"],
-      ["VFC.26.12.2", 364.5, 385.67, 0, 15, 400.67, "110%"]
+      ["VFC.26.12.2", 364.5, 393.17, 0, 13, 406.17, "111%"]
     ],
     "CycleTime": [
       ["Sprint", "Cycle Time (dias)"],
@@ -78,7 +76,7 @@
     "Outros Indicadores": [
       ["Campo", "Valor"],
       ["Impedimentos Fora da Sprint", 4],
-      ["Bugs", 2],
+      ["Bugs", 1],
       ["Em Refinamento", 3],
       ["Aguardando Homologação", 2],
       ["Aguardando Deploy PRD", 12]
@@ -86,7 +84,7 @@
     "Indicadores de Produto": [
       ["Indicador", "Valor Atual", "Meta", "Unidade", "Detalhe"],
       ["Total de Features", 46, "", "", "22 concluídas, 24 em aberto"],
-      ["Percentual de Completude de Features", 47.8, 100, "%", "22 de 46 Features concluídas. Cards encerrados: 100 de 145"],
+      ["Percentual de Completude de Features", 47.8, 100, "%", "22 de 46 Features concluídas. Cards encerrados: 101 de 145"],
       ["Features Entregues no Trimestre", 11, 3, "itens", "4º trimestre de 2026 (out. a dez.)"]
     ],
     "Features": [
@@ -123,7 +121,7 @@
       [9003, "DeRe // Eventos de Tabela", "Em Desenvolvimento", 83, "https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_workitems/edit/9003/?view=edit", 5, 6],
       [9179, "ECF // Uso de Saldo Parcial e reflexo no registro M312", "Em Desenvolvimento", 75, "https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_workitems/edit/9179/?view=edit", 3, 4],
       [9237, "Apuração PIS e COFINS // Carga para inclusão de ajustes (M215/M615, M220/M620 e M225/M625)", "Concluído", 100, "https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_workitems/edit/9237/?view=edit", 2, 2],
-      [9531, "Obrigações Municipais // Município de Petrolina", "Em Desenvolvimento", 50, "https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_workitems/edit/9531/?view=edit", 2, 4],
+      [9531, "Obrigações Municipais // Município de Petrolina", "Em Desenvolvimento", 75, "https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_workitems/edit/9531/?view=edit", 3, 4],
       [9539, "Evolução // Monitor de Documentos: Edição de impostos e retidos todos os modelos", "Em Desenvolvimento", 80, "https://dev.azure.com/4TAXCLOUD-ORBIT/Produto%20Fiscal%20Brasil/_workitems/edit/9539/?view=edit", 4, 5],
       [9709, "ECD // Geração do Livro R e A", "Em Desenvolvimento", 14, "", 1, 7],
       [9731, "Evolução // Página Inicial - Melhoria da visualização das novidades", "Concluído", 100, "", 1, 1],
@@ -148,12 +146,12 @@
       [8637, "[TESTE QA - HOM] Validação Funcional US 8351", "Task", "To do", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10086, 2.0, "", 2.0, "QA", "2026-09-14 10:22", "", "", "2026-12-08", "2026-12-21 15:09", "", "", "2026-09-14 10:22", 1333353415.0, "VFC.26.12.1", ""],
       [8639, "[TESTE QA - TEST] Validação Funcional US 8353", "Task", "To do", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10086, 2.0, "", 2.0, "QA", "2026-09-14 10:22", "", "", "2026-12-08", "2026-12-21 15:09", "", "", "2026-09-14 10:22", 1333356284.0, "VFC.26.12.1", ""],
       [8640, "[TESTE QA - TEST] Validação Funcional US 8354", "Task", "To do", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10086, 2.0, "", 2.0, "QA", "2026-09-14 10:23", "", "", "2026-12-08", "2026-12-21 15:09", "", "", "2026-09-14 10:23", 1333357718.0, "VFC.26.12.1", ""],
-      [9189, "Deploy para Homologação", "Task", "To do", "", "Produto Fiscal Brasil", "VFC.26.12.2", 10097, 2.0, "", 2.0, "Backend", "2026-10-07 11:25", "", "", "2026-12-22", "2026-12-16 18:50", "", "", "2026-10-07 11:25", 666666667.0, "", ""],
-      [9190, "Deploy ambiente de Produção - FT 8614", "Task", "To do", "", "Produto Fiscal Brasil", "VFC.26.12.2", 10097, 2.0, "", 2.0, "Backend", "2026-10-07 11:27", "", "", "2026-12-22", "2026-12-16 18:50", "", "", "2026-10-07 11:27", 1333333334.0, "", ""],
+      [9189, "Deploy para Homologação", "Task", "To do", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10097, 2.0, "", 2.0, "Backend", "2026-10-07 11:25", "", "", "2026-12-22", "2026-12-30 09:51", "", "", "2026-10-07 11:25", 666666667.0, "", ""],
+      [9190, "Deploy ambiente de Produção - FT 8614", "Task", "To do", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10097, 2.0, "", 2.0, "Backend", "2026-10-07 11:27", "", "", "2026-12-22", "2026-12-30 09:51", "", "", "2026-10-07 11:27", 1333333334.0, "", ""],
       [9558, "Deploy ambiente de Produção - FT 8986", "Task", "To do", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10085, 3.0, "", 3.0, "Backend", "2026-10-23 15:15", "", "", "2026-12-22", "2026-12-16 18:47", "", "", "2026-10-23 15:15", 1000000000.0, "", ""],
       [9568, "Deploy ambiente de Produção - FT 9002", "Task", "Revisão Técnica", "Bruna Furtado", "Produto Fiscal Brasil", "VFC.26.12.2", 10080, 3.0, 2.0, 0.0, "Backend", "2026-10-23 15:36", "2026-12-22 11:14", "", "2026-12-08", "2026-12-22 17:38", "", "", "2026-12-22 17:37", 1000000000.0, "VFC.26.12.1", ""],
       [9631, "[BACK] Deploy em HMG e PRD da DESET Petrolina", "Task", "To do", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10095, 3.0, "", 3.0, "Backend", "2026-10-28 19:02", "", "", "2026-12-22", "2026-12-16 18:50", "", "", "2026-10-28 19:02", 1000000000.0, "", ""],
-      [9702, "Validação QA em TEST - US 9621", "Task", "Em Andamento", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10094, 4.0, 8.67, 0.0, "QA", "2026-11-09 16:53", "2026-12-23 13:23", "", "2026-12-08", "2026-12-29 14:07", "", "", "2026-12-23 13:23", 1000000000.0, "VFC.26.12.1", ""],
+      [9702, "Validação QA em TEST - US 9621", "Task", "Concluído", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10094, 4.0, 8.67, 0.0, "QA", "2026-11-09 16:53", "2026-12-23 13:23", "2026-12-30 09:22", "2026-12-08", "2026-12-30 09:22", "", "", "2026-12-30 09:22", 1000000000.0, "VFC.26.12.1", ""],
       [9814, "EF 8551 ECD // Cadastrar livros auxiliares e vínculos de contas (CRUD)", "User Story", "Em Desenvolvimento", "Bruno Guedes", "Produto Fiscal Brasil", "VFC.26.12.2", 9709, "", "", "", "", "2026-11-19 10:36", "2026-11-23 11:08", "", "2026-11-24", "2026-12-21 14:50", "", "Entrega Técnica TEST", "2026-11-25 13:48", 58569376.0, "VFC.26.11.2; VFC.26.12.1", ""],
       [9815, "[BACK][Dev A][US2] Roteamento e elegibilidade", "Task", "Em Testes Técnicos", "Bruno Guedes", "Produto Fiscal Brasil", "VFC.26.12.2", 9867, 12.0, 22.0, 0.0, "Backend", "2026-11-19 10:48", "2026-12-02 09:29", "", "2026-11-24", "2026-12-20 12:25", "", "", "2026-12-07 10:09", 333333333.0, "VFC.26.11.2; VFC.26.12.1", ""],
       [9821, "[BACK][Dev A][US2] Pacote ZIP e falha atomica", "Task", "Em Testes Técnicos", "Bruno Guedes", "Produto Fiscal Brasil", "VFC.26.12.2", 9867, 12.0, 18.0, 0.0, "Backend", "2026-11-19 10:48", "2026-12-09 09:33", "", "2026-12-08", "2026-12-20 12:25", "", "", "2026-12-16 09:46", 1666666667.0, "VFC.26.12.1", ""],
@@ -173,10 +171,10 @@
       [10085, "Deploy PRD // FT 8986 Planos Referencias // Mudança da Tabela Dinâmica e Parte A/B", "User Story", "Aguardando Aprovação PRD", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 8986, "", "", "", "", "2026-12-04 15:54", "2026-12-04 15:54", "", "2026-12-22", "2026-12-21 14:53", "", "Disponível em Produção", "2026-12-04 15:54", 80073597.0, "", ""],
       [10086, "Teste QA // FT 8331 Account Service | Retenções em Lançamentos Contábeis", "User Story", "Em Desenvolvimento", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 8331, "", "", "", "", "2026-12-04 16:00", "2026-12-04 16:00", "", "2026-12-08", "2026-12-21 14:49", "", "Validação em TEST", "2026-12-07 17:11", 27337509.0, "VFC.26.12.1", ""],
       [10090, "Deploy PRD // FT 9179 ECF_Uso de Saldo Parcial e reflexo no registro M312", "User Story", "Aguardando Aprovação PRD", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 9179, "", "", "", "", "2026-12-04 16:21", "2026-12-04 16:21", "", "2026-12-22", "2026-12-21 14:53", "", "Disponível em Produção", "2026-12-07 13:22", 80117413.0, "", ""],
-      [10094, "Teste QA // FT 9531 Obrigações Municipais_Município de Petrolina", "User Story", "Em Desenvolvimento", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 9531, "", "", "", "", "2026-12-04 16:32", "2026-12-04 16:32", "", "2026-12-08", "2026-12-21 14:49", "", "Validação em TEST", "2026-12-07 17:25", 27334895.0, "VFC.26.12.1", ""],
+      [10094, "Teste QA // FT 9531 Obrigações Municipais_Município de Petrolina", "User Story", "Concluído", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 9531, "", "", "", "", "2026-12-04 16:32", "2026-12-04 16:32", "2026-12-30 09:36", "2026-12-08", "2026-12-30 09:36", "", "Validação em TEST", "2026-12-30 09:36", 27334895.0, "VFC.26.12.1", ""],
       [10095, "Deploy PRD // FT 9531 Obrigações Municipais_Município de Petrolina", "User Story", "Aguardando Aprovação PRD", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 9531, "", "", "", "", "2026-12-04 16:33", "2026-12-07 13:22", "", "2026-12-22", "2026-12-21 14:54", "", "Disponível em Produção", "2026-12-07 13:22", 80511737.0, "", ""],
       [10097, "Deploy PRD // FT 8614 Identificação dos Signatários - Registro 0930", "User Story", "Aguardando Aprovação PRD", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 8614, "", "", "", "", "2026-12-04 16:38", "2026-12-04 16:39", "", "2026-12-22", "2026-12-21 14:53", "", "Disponível em Produção", "2026-12-07 13:22", 80161229.0, "", ""],
-      [10101, "Deploy ambiente de Produção - FT 9539", "Task", "Revisão Técnica", "Bruna Furtado", "Produto Fiscal Brasil", "VFC.26.12.2", 10088, 2.0, 2.0, 0.0, "Backend", "2026-12-04 16:47", "2026-12-22 10:04", "", "2026-12-22", "2026-12-29 11:35", "", "", "2026-12-22 11:12", "", "", ""],
+      [10101, "Deploy ambiente de Produção - FT 9539", "Task", "Revisão Técnica", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10088, 2.0, 2.0, 0.0, "Backend", "2026-12-04 16:47", "2026-12-22 10:04", "", "2026-12-22", "2026-12-30 09:53", "", "", "2026-12-22 11:12", "", "", ""],
       [10104, "Teste QA // FT 9873 DeRe Eventos Mensais", "User Story", "Em Desenvolvimento", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 9873, "", "", "", "", "2026-12-04 16:53", "2026-12-04 16:53", "", "2026-12-22", "2026-12-21 15:13", "", "Validação em TEST", "2026-12-21 15:13", 27336202.0, "", ""],
       [10106, "Validação QA em TEST - DeRE Eventos Mensais", "Task", "Concluído", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10104, 4.0, 6.0, 0.0, "QA", "2026-12-04 16:56", "2026-12-21 14:28", "2026-12-22 15:50", "2026-12-22", "2026-12-22 17:11", "", "", "2026-12-22 15:50", "", "", ""],
       [10107, "[BACK] Deploy em PRD", "Task", "To do", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10090, 1.5, "", 1.5, "Backend", "2026-12-04 16:56", "", "", "2026-12-22", "2026-12-29 12:09", "", "", "2026-12-04 16:56", "", "", ""],
@@ -192,7 +190,7 @@
       [10157, "[BACK] Cancelamento interno definitivo de documentos", "Task", "Concluído", "Bruna Furtado", "Produto Fiscal Brasil", "VFC.26.12.2", 10011, 2.0, 2.0, 0.0, "Backend", "2026-12-05 22:07", "2026-12-18 08:56", "2026-12-21 17:57", "2026-12-08", "2026-12-21 17:57", "", "", "2026-12-21 17:57", "", "VFC.26.12.1", ""],
       [10158, "[BACK] Concorrência e recuperação sem duplicação", "Task", "Concluído", "Bruna Furtado", "Produto Fiscal Brasil", "VFC.26.12.2", 10011, 2.0, 2.0, 0.0, "Backend", "2026-12-05 22:07", "2026-12-18 08:56", "2026-12-21 17:57", "2026-12-08", "2026-12-21 17:57", "", "", "2026-12-21 17:57", "", "VFC.26.12.1", ""],
       [10159, "[BACK] Massa, regressão e validação integrada", "Task", "Concluído", "Bruna Furtado", "Produto Fiscal Brasil", "VFC.26.12.2", 10011, 2.0, 2.0, 0.0, "Backend", "2026-12-05 22:07", "2026-12-18 08:56", "2026-12-21 17:57", "2026-12-08", "2026-12-21 17:57", "", "", "2026-12-21 17:57", "", "VFC.26.12.1", ""],
-      [10188, "Back - Deploy TEST", "Task", "Revisão Técnica", "Bruna Furtado", "Produto Fiscal Brasil", "VFC.26.12.2", 10011, 2.0, 1.0, 0.0, "Backend", "2026-12-07 16:16", "2026-12-22 18:05", "", "2026-12-08", "2026-12-22 18:42", "", "", "2026-12-22 18:37", "", "VFC.26.12.1", ""],
+      [10188, "Back - Deploy TEST", "Task", "Revisão Técnica", "Bruna Furtado", "Produto Fiscal Brasil", "VFC.26.12.2", 10011, 2.0, 1.0, 0.0, "Backend", "2026-12-07 16:16", "2026-12-22 18:05", "", "2026-12-08", "2026-12-30 09:46", "", "", "2026-12-22 18:37", "", "VFC.26.12.1", ""],
       [10189, "Back - Deploy TEST", "Task", "To do", "Bruno Guedes", "Produto Fiscal Brasil", "VFC.26.12.2", 9867, 2.0, "", 2.0, "Backend", "2026-12-07 16:17", "", "", "2026-12-08", "2026-12-20 12:25", "", "", "2026-12-07 16:17", "", "VFC.26.12.1", ""],
       [10190, "Back - Deploy TEST", "Task", "Concluído", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 9868, 2.0, 2.0, 0.0, "Backend", "2026-12-07 16:17", "", "2026-12-21 16:30", "2026-12-08", "2026-12-21 16:30", "", "", "2026-12-21 16:30", "", "VFC.26.12.1", ""],
       [10192, "Back - Deploy TEST", "Task", "To do", "Bruno Guedes", "Produto Fiscal Brasil", "VFC.26.12.2", 9869, 2.0, "", 2.0, "Backend", "2026-12-07 16:18", "", "", "2026-12-08", "2026-12-20 12:25", "", "", "2026-12-07 16:18", "", "VFC.26.12.1", ""],
@@ -226,7 +224,7 @@
       [10332, "[BACK] Processamento e auditoria dos retornos dos JOBs", "Task", "To do", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10324, 1.5, "", 1.5, "Backend", "2026-12-16 19:53", "", "", "2026-12-22", "2026-12-16 19:55", "", "", "2026-12-16 19:53", "", "", ""],
       [10333, "[BACK] Filtros e paginação da consulta de Pagamentos", "Task", "To do", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10324, 3.0, "", 3.0, "Backend", "2026-12-16 19:53", "", "", "2026-12-22", "2026-12-16 19:55", "", "", "2026-12-16 19:53", "", "", ""],
       [10334, "[BACK] Mensagens da apuração em português", "Task", "To do", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10324, 1.5, "", 1.5, "Backend", "2026-12-16 19:53", "", "", "2026-12-22", "2026-12-16 19:55", "", "", "2026-12-16 19:53", "", "", ""],
-      [10353, "[BACK] Terminar de integrar com a parte da Arquitetura (Credenciais) e adicionar tabela de/para TipoDocumento", "Task", "To do", "Bruna Furtado", "Produto Fiscal Brasil", "VFC.26.12.2", 10011, 2.0, "", 2.0, "Backend", "2026-12-18 08:58", "", "", "2026-12-22", "2026-12-23 17:15", "", "", "2026-12-18 08:58", "", "", ""],
+      [10353, "[BACK] Terminar de integrar com a parte da Arquitetura (Credenciais) e adicionar tabela de/para TipoDocumento", "Task", "To do", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10011, 2.0, "", 2.0, "Backend", "2026-12-18 08:58", "", "", "2026-12-22", "2026-12-30 09:46", "", "", "2026-12-18 08:58", "", "", ""],
       [10358, "[Front] Validar integração", "Task", "Em Andamento", "Ismael Patrick", "Produto Fiscal Brasil", "VFC.26.12.2", 10324, 8.0, 2.0, 6.0, "Frontend", "2026-12-18 11:00", "2026-12-30 09:02", "", "2026-12-22", "2026-12-30 09:04", "", "", "2026-12-30 09:02", "", "", ""],
       [10359, "Entendimento, elaboração da DT e criação das tarefas + estimativas - EF 10356 DeRe // Eventos Mensais - complemento D1199_Versão 1.4.0", "User Story", "Concluído", "Andreza Roberta", "Produto Fiscal Brasil", "VFC.26.12.2", 10356, "", "", "", "", "2026-12-18 11:14", "2026-12-18 12:21", "2026-12-28 09:09", "2026-12-22", "2026-12-28 09:09", "", "Refinamento", "2026-12-28 09:09", 27313987.0, "", ""],
       [10362, "Entendimento para refinamento funcional", "Task", "Concluído", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10359, 2.0, 2.0, 0.0, "Backend", "2026-12-18 11:30", "2026-12-22 09:28", "2026-12-22 18:24", "2026-12-22", "2026-12-22 18:24", "", "", "2026-12-22 18:24", 400000000.0, "", ""],
@@ -244,7 +242,7 @@
       [10382, "Entendimento para refinamento funcional", "Task", "Concluído", "Ismael Patrick", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 2.0, 2.0, 0.0, "Frontend", "2026-12-18 11:40", "2026-12-22 07:21", "2026-12-22 15:01", "2026-12-22", "2026-12-22 15:02", "", "", "2026-12-22 15:01", 400000000.0, "", ""],
       [10383, "Reunião de Refinamento Funcional", "Task", "Concluído", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 2.0, 2.0, 0.0, "Backend", "2026-12-18 11:40", "", "2026-12-29 23:51", "2026-12-22", "2026-12-29 23:52", "", "", "2026-12-29 23:51", 600000000.0, "", ""],
       [10384, "Reunião de Refinamento Funcional", "Task", "Concluído", "Ismael Patrick", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 2.0, 2.0, 0.0, "Frontend", "2026-12-18 11:40", "", "2026-12-23 11:05", "2026-12-22", "2026-12-23 11:06", "", "", "2026-12-23 11:05", 800000000.0, "", ""],
-      [10385, "Elaboração da DT + Criação de Cards/Estimativas + Refinamento Técnico", "Task", "Em Andamento", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 3.0, 3.0, 0.0, "Backend", "2026-12-18 11:40", "2026-12-29 23:51", "", "2026-12-22", "2026-12-29 23:52", "", "", "2026-12-29 23:51", 1200000000.0, "", ""],
+      [10385, "Elaboração da DT + Criação de Cards/Estimativas + Refinamento Técnico", "Task", "Revisão Técnica", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 3.0, 3.0, 0.0, "Backend", "2026-12-18 11:40", "2026-12-29 23:51", "", "2026-12-22", "2026-12-30 09:50", "", "", "2026-12-30 09:50", 1200000000.0, "", ""],
       [10386, "Elaboração da DT + Criação de Cards/Estimativas + Refinamento Técnico", "Task", "Concluído", "Ismael Patrick", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 3.0, 3.0, 0.0, "Frontend", "2026-12-18 11:40", "2026-12-22 16:54", "2026-12-23 11:05", "2026-12-22", "2026-12-23 11:05", "", "", "2026-12-23 11:05", 1400000000.0, "", ""],
       [10387, "Entendimento para refinamento funcional", "Task", "Concluído", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 2.0, 2.0, 0.0, "QA", "2026-12-18 11:40", "2026-12-22 09:30", "2026-12-22 13:49", "2026-12-22", "2026-12-22 13:49", "", "", "2026-12-22 13:49", 500000000.0, "", ""],
       [10388, "Reunião de Refinamento Funcional", "Task", "Concluído", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 2.0, 1.5, 0.0, "QA", "2026-12-18 11:40", "", "2026-12-23 09:34", "2026-12-22", "2026-12-29 08:05", "", "", "2026-12-23 09:34", 1000000000.0, "", ""],
@@ -266,7 +264,7 @@
       [10416, "Validação da interação de usuário TEST - US 10412", "Task", "Concluído", "Higor Almeida", "Produto Fiscal Brasil", "VFC.26.12.2", 10412, 4.0, 1.0, 0.0, "QA", "2026-12-18 15:50", "2026-12-23 14:36", "2026-12-23 14:37", "2026-12-22", "2026-12-29 08:06", "", "", "2026-12-23 14:37", "", "", ""],
       [10418, "[Front] Layout", "Task", "Concluído", "Douglas Silva", "Produto Fiscal Brasil", "VFC.26.12.2", 10324, 12.0, 12.0, 0.0, "Frontend", "2026-12-19 07:52", "", "2026-12-19 07:52", "2026-12-22", "2026-12-20 10:35", "", "", "2026-12-19 07:52", "", "", ""],
       [10437, "Teste QA // FT 9773 Reforma Tributária - Apuração Assistida - CBS Versão 3", "User Story", "Em Desenvolvimento", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 9773, "", "", "", "", "2026-12-21 07:20", "2026-12-21 11:23", "", "2026-12-22", "2026-12-21 15:13", "", "Disponível em Homologação", "2026-12-21 15:13", 27336856.0, "", ""],
-      [10438, "[QA] Validação FT 9773", "Task", "To do", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10437, 6.0, 0.0, 6.0, "QA", "2026-12-21 07:21", "", "", "2026-12-22", "2026-12-29 18:21", "", "", "2026-12-21 07:21", 1999865839.0, "", ""],
+      [10438, "[QA] Validação FT 9773", "Task", "Em Andamento", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10437, 6.0, 0.0, 6.0, "QA", "2026-12-21 07:21", "2026-12-30 09:41", "", "2026-12-22", "2026-12-30 09:41", "", "", "2026-12-30 09:41", 1999865839.0, "", ""],
       [10442, "[TEST] Carga de Arquivo rejeita o campo data", "Bug", "Concluído", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10104, 3.0, 3.0, 0.0, "Backend", "2026-12-22 10:22", "", "2026-12-22 16:00", "2026-12-22", "2026-12-22 16:00", "", "", "2026-12-22 16:00", "", "", ""],
       [10443, "[TEST] Erro ao gerar apuração", "Bug", "Concluído", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10104, 3.0, 3.0, 0.0, "Backend", "2026-12-22 10:33", "2026-12-22 16:00", "2026-12-22 16:03", "2026-12-22", "2026-12-22 16:03", "", "", "2026-12-22 16:03", "", "", ""],
       [10444, "Atualizar modelo do excel de carga", "Task", "Concluído", "Douglas Silva", "Produto Fiscal Brasil", "VFC.26.12.2", 10104, 1.0, 1.0, 0.0, "Frontend", "2026-12-22 10:34", "", "2026-12-22 16:14", "2026-12-22", "2026-12-22 17:10", "", "", "2026-12-22 16:14", "", "", ""],
@@ -291,14 +289,14 @@
       [10490, "[TEST] Lote com Código de Serviço Municipal vazio fica preso em \"Aguardando Retorno do Envio\"", "Bug", "Concluído", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10094, 2.0, 2.0, 0.0, "Backend", "2026-12-23 18:08", "", "2026-12-29 12:11", "2026-12-23", "2026-12-29 12:11", "", "", "2026-12-29 12:11", "", "", ""],
       [10492, "[HOM] Destaque e controle de exibição das pendências", "Task", "Concluído", "Douglas Silva", "Produto Fiscal Brasil", "VFC.26.12.2", 10104, 2.0, 2.0, 0.0, "Frontend", "2026-12-28 10:05", "", "2026-12-29 09:42", "2026-12-28", "2026-12-29 09:42", "", "", "2026-12-29 09:42", "", "", ""],
       [10502, "Validação QA em TEST - US 10412 Reestruturar campos de FCP/FECP para dentro de ICMS_ST e DIFAL_INBOUND", "Task", "Concluído", "Luciana Bernardino", "Produto Fiscal Brasil", "VFC.26.12.2", 10412, 2.0, 0.5, 0.0, "QA", "2026-12-29 09:19", "2026-12-29 11:13", "2026-12-29 11:32", "2026-12-29", "2026-12-29 14:28", "", "", "2026-12-29 11:32", "", "", ""],
-      [10503, "[HOM] Erro ao gerar DRE", "Bug", "To do", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10085, 2.0, 4.0, 0.0, "Backend", "2026-12-29 10:37", "", "", "2026-12-29", "2026-12-29 19:22", "", "", "2026-12-29 18:27", 999968378.0, "", ""],
+      [10503, "[HOM] Erro ao gerar DRE", "Bug", "To do", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10085, 2.0, 4.0, 0.0, "Backend", "2026-12-29 10:37", "", "", "2026-12-29", "2026-12-30 10:02", "", "", "2026-12-29 18:27", 999968378.0, "", ""],
       [10504, "[BACK] Deploy em HMG", "Task", "Concluído", "Samuel Souza", "Produto Fiscal Brasil", "VFC.26.12.2", 10090, 1.5, 1.5, 0.0, "Backend", "2026-12-29 12:05", "2026-12-29 14:30", "2026-12-29 16:31", "2026-12-29", "2026-12-29 16:45", "", "", "2026-12-29 16:31", 1999955279.0, "", ""],
       [10505, "[HOM] Ajustar cálculo de empate conforme RN-12 e ordenar contas com pendências no topo", "Task", "Concluído", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10104, 2.0, 6.0, 0.0, "Backend", "2026-12-29 12:56", "2026-12-29 23:52", "2026-12-29 23:53", "2026-12-29", "2026-12-29 23:53", "", "", "2026-12-29 23:53", "", "", ""],
-      [10507, "[Front] Adequar rotas", "Task", "Em Andamento", "Douglas Silva", "Produto Fiscal Brasil", "VFC.26.12.2", 10482, 4.0, "", 4.0, "Frontend", "2026-12-29 13:57", "2026-12-29 13:57", "", "2026-12-29", "2026-12-29 13:57", "", "", "2026-12-29 13:57", "", "", ""],
-      [10508, "[QA] Elaboração de Manual", "Task", "Em Andamento", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10094, 2.0, 0.0, 2.0, "QA", "2026-12-29 14:08", "2026-12-29 14:09", "", "2026-12-29", "2026-12-29 14:09", "", "", "2026-12-29 14:09", "", "", ""],
+      [10507, "[Front] Adequar rotas", "Task", "Concluído", "Douglas Silva", "Produto Fiscal Brasil", "VFC.26.12.2", 10482, 4.0, 4.0, 0.0, "Frontend", "2026-12-29 13:57", "2026-12-29 13:57", "2026-12-30 09:14", "2026-12-29", "2026-12-30 09:14", "", "", "2026-12-30 09:14", "", "", ""],
+      [10508, "[QA] Elaboração de Manual", "Task", "Concluído", "Lais Mendanha", "Produto Fiscal Brasil", "VFC.26.12.2", 10094, 2.0, 1.5, 0.5, "QA", "2026-12-29 14:08", "2026-12-29 14:09", "2026-12-30 09:36", "2026-12-29", "2026-12-30 09:36", "", "", "2026-12-30 09:36", "", "", ""],
       [10512, "[HOM] Ausência da coluna \"Tributo\" na grade da aba Créditos", "Bug", "Removed", "Douglas Silva", "Produto Fiscal Brasil", "VFC.26.12.2", 10437, 2.0, 0.0, 2.0, "Frontend", "2026-12-29 16:31", "", "", "2026-12-29", "2026-12-29 16:35", "", "", "2026-12-29 16:35", "", "", ""],
       [10513, "[HOM] Coluna de status exibida com o rótulo \"Diferença\" fixada à esquerda na aba Créditos", "Bug", "Removed", "Douglas Silva", "Produto Fiscal Brasil", "VFC.26.12.2", 10437, 2.0, 0.0, 2.0, "Frontend", "2026-12-29 16:33", "", "", "2026-12-29", "2026-12-29 16:36", "", "", "2026-12-29 16:36", "", "", ""],
-      [10515, "[HOM] Exportação de relatório não é concluída após clicar em \"Solicitar Download\"", "Bug", "Em Andamento", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10437, 2.0, 0.0, 2.0, "Backend", "2026-12-29 17:56", "2026-12-29 18:32", "", "2026-12-29", "2026-12-29 18:32", "", "", "2026-12-29 18:32", "", "", ""],
+      [10515, "[HOM] Exportação de relatório não é concluída após clicar em \"Solicitar Download\"", "Bug", "Concluído", "Leonardo Sepulveda", "Produto Fiscal Brasil", "VFC.26.12.2", 10437, 2.0, 2.0, 0.0, "Backend", "2026-12-29 17:56", "2026-12-29 18:32", "2026-12-30 09:36", "2026-12-29", "2026-12-30 09:36", "", "", "2026-12-30 09:36", "", "", ""],
       [10523, "[BACK] R-4080: Verificações em DEV: limite de corpo e pedido do ingress + Defeito da inclusão manual", "Task", "To do", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 2.0, "", 2.0, "Backend", "2026-12-30 02:01", "", "", "2026-12-30", "2026-12-30 02:01", "", "", "2026-12-30 02:01", "", "", ""],
       [10524, "[BACK] R-4080: Naturezas com vigência e 20011 + Migrations da import-data e do r4080-header", "Task", "To do", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 6.0, "", 6.0, "Backend", "2026-12-30 02:01", "", "", "2026-12-30", "2026-12-30 02:01", "", "", "2026-12-30 02:01", "", "", ""],
       [10525, "[BACK] R-4080: Catálogo de mensagens e limites + Leitura de CNPJ", "Task", "To do", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 4.0, "", 4.0, "Backend", "2026-12-30 02:01", "", "", "2026-12-30", "2026-12-30 02:01", "", "", "2026-12-30 02:01", "", "", ""],
@@ -320,7 +318,8 @@
       [10541, "[BACK] R-4080: Branches, PRs e deploy em develop e test", "Task", "To do", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 3.0, "", 3.0, "Backend", "2026-12-30 02:02", "", "", "2026-12-30", "2026-12-30 02:02", "", "", "2026-12-30 02:02", "", "", ""],
       [10542, "[BACK] R-4080: Alinhamentos com PO e front + Registro das demandas separadas", "Task", "To do", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 3.0, "", 3.0, "Backend", "2026-12-30 02:02", "", "", "2026-12-30", "2026-12-30 02:02", "", "", "2026-12-30 02:02", "", "", ""],
       [10543, "[BACK] R-4080: Inclusão manual atômica (seção 9)", "Task", "To do", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 6.0, "", 6.0, "Backend", "2026-12-30 02:02", "", "", "2026-12-30", "2026-12-30 02:02", "", "", "2026-12-30 02:02", "", "", ""],
-      [10544, "[BACK] R-4080: Regressão da edição + Swagger + Deploy da inclusão manual", "Task", "To do", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 3.0, "", 3.0, "Backend", "2026-12-30 02:02", "", "", "2026-12-30", "2026-12-30 02:02", "", "", "2026-12-30 02:02", "", "", ""]
+      [10544, "[BACK] R-4080: Regressão da edição + Swagger + Deploy da inclusão manual", "Task", "To do", "Paulo Neto", "Produto Fiscal Brasil", "VFC.26.12.2", 10390, 3.0, "", 3.0, "Backend", "2026-12-30 02:02", "", "", "2026-12-30", "2026-12-30 02:02", "", "", "2026-12-30 02:02", "", "", ""],
+      [10545, "[FRONT] Disponibilização do manual de usuário", "Task", "To do", "Ismael Patrick", "Produto Fiscal Brasil", "VFC.26.12.2", 10094, 1.0, 0.0, 1.0, "Frontend", "2026-12-30 09:39", "", "", "2026-12-30", "2026-12-30 09:39", "", "", "2026-12-30 09:39", "", "", ""]
     ],
     "Dependencias": [
       ["ID A", "Relação", "ID B"],
@@ -346,7 +345,7 @@
       ["2026-12-24", "VFC.26.12.2", 409.5, 297.67, 155.5, 24, 3],
       ["2026-12-28", "VFC.26.12.2", 401.5, 317.67, 127.5, 24, 4],
       ["2026-12-29", "VFC.26.12.2", 419.5, 362.67, 103, 24, 5],
-      ["2026-12-30", "VFC.26.12.2", 531.5, 385.67, 196, 24, 5]
+      ["2026-12-30", "VFC.26.12.2", 532.5, 393.17, 189.5, 24, 6]
     ],
     "Config": [
       ["Parâmetro", "Valor", "Observação"],
